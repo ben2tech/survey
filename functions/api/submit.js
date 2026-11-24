@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   let s = null;
   try { s = await DB.prepare("SELECT plan_id,class FROM students WHERE student_id=?").bind(sid).first(); } catch {}
   if (s && s.plan_id) planId = s.plan_id;                       // ล็อกแผนตามรายชื่อ
-  else if (!s && st.require_roster === "1") return json({ error: "ไม่พบรหัสนักเรียนนี้ในรายชื่อ" }, 403);
+  else if (!s) return json({ error: "ไม่พบรหัสนักเรียนนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู" }, 403);   // ต้องอยู่ในรายชื่อเท่านั้น
 
   const plan = await DB.prepare("SELECT id FROM plans WHERE id=? AND active=1").bind(planId).first();
   if (!plan) return json({ error: "แผนการเรียนไม่ถูกต้อง" }, 400);

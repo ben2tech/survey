@@ -158,7 +158,6 @@ body{padding:0}
   <section id="t-set" class="hide">
     <div class="card"><h2>ตั้งค่าระบบ</h2>
       <div class="bar"><label><input type="checkbox" id="sopen"> เปิดรับแบบสอบถาม</label></div>
-      <div class="bar"><label><input type="checkbox" id="sreq"> รับเฉพาะรหัสนักเรียนที่อยู่ในรายชื่อ (และล็อกแผนตามรายชื่อ)</label></div>
       <div class="bar"><input id="sschool" placeholder="ชื่อโรงเรียน (แสดงเหนือชื่อแบบสอบถาม)" maxlength="120" style="flex:1;min-width:240px"></div>
       <div class="bar"><input id="stitle" placeholder="ชื่อแบบสอบถาม" maxlength="120" style="flex:1;min-width:240px"><button id="ssave">บันทึก</button></div>
       <h2 style="margin-top:20px">ประกาศความเป็นส่วนตัว (PDPA)</h2>
@@ -300,7 +299,7 @@ $("#csv").onclick = async () => {
 };
 
 /* ---------- ตั้งค่า ---------- */
-async function loadSet() { const s = await api("settings"); $("#sopen").checked = s.survey_open !== "0"; $("#stitle").value = s.title || ""; $("#sschool").value = s.school_name || ""; $("#sreq").checked = s.require_roster === "1"; $("#scon").checked = s.consent_required !== "0"; $("#sctext").value = s.consent_text || ""; }
+async function loadSet() { const s = await api("settings"); $("#sopen").checked = s.survey_open !== "0"; $("#stitle").value = s.title || ""; $("#sschool").value = s.school_name || ""; $("#scon").checked = s.consent_required !== "0"; $("#sctext").value = s.consent_text || ""; }
 $("#sopen").onchange = async e => { await post({action: "setting_save", key: "survey_open", value: e.target.checked ? "1" : "0"}); $("#sm").textContent = "บันทึกแล้ว"; };
 $("#ssave").onclick = async () => { await post({action: "setting_save", key: "title", value: $("#stitle").value}); await post({action: "setting_save", key: "school_name", value: $("#sschool").value}); $("#sm").textContent = "บันทึกแล้ว"; };
 
@@ -434,7 +433,6 @@ $("#s-add").onclick = async () => {
 };
 $("#s-csv").onclick = () => dl("students.csv", [["รหัสนักเรียน", "คำนำหน้า", "ชื่อ", "นามสกุล", "สาย/แผนการเรียน", "ชั้น", "ห้อง", "เลขที่", "นักเรียนตอบ", "ผู้ปกครองตอบ"].map(csvc).join(","),
   ...stuFiltered().map(s => [s.student_id, s.prefix, s.first_name || (s.prefix ? "" : s.name), s.last_name, s.plan_name || "", s.grade, s.room, s.seq, s.sd ? "ตอบแล้ว" : "ยังไม่ตอบ", s.pd ? "ตอบแล้ว" : "ยังไม่ตอบ"].map(csvc).join(","))].join("\n"));
-$("#sreq").onchange = async e => { await post({action: "setting_save", key: "require_roster", value: e.target.checked ? "1" : "0"}); $("#sm").textContent = "บันทึกแล้ว"; };
 
 /* ---------- รอบการประเมิน / ด้าน / ประกาศ / พิมพ์ ---------- */
 let TAB = "sum", CATS = [], ROUNDS = [], CUR = 0;

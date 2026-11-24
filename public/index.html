@@ -192,10 +192,10 @@ async function search() {
   $("search").disabled = true;
   try {
     const j = await (await fetch("/api/lookup?id=" + encodeURIComponent(sid))).json();
-    if (!j.found && j.required) return $("e1").textContent = "ไม่พบรหัสนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู";
-    S = { sid, name: j.found ? j.name : "", cls: j.found ? j.class : "", planId: j.found && planName(j.plan_id) ? j.plan_id : null, no: j.found ? j.no : null, done: j.done || {} };
+    if (!j.found) return $("e1").textContent = "ไม่พบรหัสนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู";
+    S = { sid, name: j.name, cls: j.class, planId: planName(j.plan_id) ? j.plan_id : null, no: j.no, done: j.done || {} };
     if (S.planId) return openQ();
-    $("mmsg").textContent = j.found ? "พบรหัสในระบบ แต่ยังไม่ได้กำหนดสาย กรุณาเลือกสายของคุณ" : "ไม่พบรหัสนี้ในรายชื่อ กรุณาเลือกสายของคุณเอง";
+    $("mmsg").textContent = "พบรหัสในระบบ แต่ยังไม่ได้กำหนดสาย กรุณาเลือกสายของคุณ";
     $("manual").classList.remove("hide");
   } catch { $("e1").textContent = "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่"; }
   finally { $("search").disabled = !(CFG && CFG.open); }
