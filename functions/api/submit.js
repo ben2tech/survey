@@ -37,6 +37,8 @@ export async function onRequestPost({ request, env }) {
     if (!s) return bad("ไม่พบรหัสนักเรียนนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู", 403);
     ctx.planId = s.plan_id != null ? s.plan_id : (Number.isInteger(Number(b.plan_id)) ? Number(b.plan_id) : null);
     ctx.grade = s.grade || null; cls = s.class || null;
+    const allow = String(st["grades_" + gkey] || "").split(",").filter(Boolean);
+    if (allow.length && !(ctx.grade && allow.includes(String(ctx.grade)))) return bad("แบบสอบถามนี้เปิดให้เฉพาะนักเรียนชั้น ม." + allow.join(", ม.") + " เท่านั้น", 403);
     gender = /^(เด็กชาย|นาย)$/.test(s.prefix || "") ? "ชาย" : /^(เด็กหญิง|นางสาว|นาง)$/.test(s.prefix || "") ? "หญิง" : null;
     const plan = ctx.planId == null ? null : await DB.prepare("SELECT id FROM plans WHERE id=? AND active=1").bind(ctx.planId).first();
     if (!plan) return bad("ยังไม่ได้กำหนดสายการเรียนของรหัสนี้");

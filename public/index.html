@@ -100,7 +100,7 @@ button.go.sm{width:auto;padding:0 26px}
 .gcard{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:2px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);cursor:pointer;text-align:left;font:inherit;transition:border-color .12s,transform .08s}
 .gcard:hover{border-color:var(--pr)}
 .gcard:active{transform:scale(.99)}
-.gcard .gi{flex:none;width:50px;height:50px;border-radius:15px;background:var(--sky);display:grid;place-items:center;font-size:1.6rem}
+.gcard{border-left:7px solid var(--ye)}
 .gcard b{display:block;font-family:"Prompt","Noto Sans Thai",sans-serif;font-size:1.05rem;font-weight:600}
 .gcard small{color:var(--mu)}
 .opts{display:grid;gap:8px;margin-top:12px}
@@ -120,7 +120,6 @@ button.go.sm{width:auto;padding:0 26px}
 <body>
 
 <header class="hero" id="hero"><div class="in">
-  <div class="logo">🎓</div>
   <div class="school" id="sch" style="display:none"></div>
   <h1 id="ttl">แบบสอบถามความพึงพอใจในการเรียน</h1>
   <span class="pill" id="rnd" style="display:none"></span>
@@ -218,7 +217,7 @@ fetch("/api/config").then(r => r.json()).then(c => {
   if (c.turnstile) { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true; document.head.appendChild(s); }
   c.plans.forEach(p => $("mplan").add(new Option(p.name, p.id)));
   if (!c.open || !c.groups.length) { $("closed").style.display = "block"; return; }
-  $("gcards").innerHTML = c.groups.map(g => `<button class="gcard" data-g="${esc(g.gkey)}"><span class="gi">${esc(g.icon || "👤")}</span><span><b>${esc(g.name)}</b><small>${g.kind === "roster" ? "ยืนยันด้วยรหัสนักเรียน" : g.kind === "code" ? "ใช้รหัสเข้าร่วม" : "ตอบได้ทันที"}</small></span></button>`).join("");
+  $("gcards").innerHTML = c.groups.map(g => `<button class="gcard" data-g="${esc(g.gkey)}"><span><b>${esc(g.name)}</b><small>${g.kind === "roster" ? "ยืนยันด้วยรหัสนักเรียน" : g.kind === "code" ? "ใช้รหัสเข้าร่วม" : "ตอบได้ทันที"}</small></span></button>`).join("");
   document.querySelectorAll(".gcard").forEach(b => b.onclick = () => chooseGroup(c.groups.find(g => g.gkey === b.dataset.g)));
   const qc = new URLSearchParams(location.search).get("code");
   if (qc) { $("code").value = qc; codeGo(true); }
@@ -243,6 +242,7 @@ async function search() {
   try {
     const j = await (await fetch("/api/lookup?id=" + encodeURIComponent(sid))).json();
     if (!j.found) return $("e1").textContent = "ไม่พบรหัสนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู";
+    if (G && G.grades && G.grades.length && !G.grades.includes(String(j.grade || ""))) return $("e1").textContent = "แบบสอบถามนี้เปิดให้เฉพาะนักเรียนชั้น ม." + G.grades.join(", ม.") + " เท่านั้น";
     S = { sid, name: j.name, cls: j.class, grade: j.grade || null, planId: planName(j.plan_id) ? j.plan_id : null, no: j.no, done: j.done || {} };
     if (S.planId) return begin(S, G);
     $("mmsg").textContent = "พบรหัสในระบบ แต่ยังไม่ได้กำหนดสาย กรุณาเลือกสายของคุณ";

@@ -11,7 +11,7 @@ export async function onRequestGet({ env }) {
   ]);
   const st = Object.fromEntries(s.results.map(r => [r.key, r.value]));
   const round = await currentRound(DB);
-  let groups = g.results;
+  let groups = g.results.map(x => ({ ...x, grades: String(st["grades_" + x.gkey] || "").split(",").filter(Boolean) }));
   if (round) {
     const off = new Set((await DB.prepare("SELECT gkey FROM round_groups WHERE round_id=? AND open=0").bind(round.id).all()).results.map(x => x.gkey));
     groups = groups.filter(x => !off.has(x.gkey));

@@ -86,7 +86,7 @@ body{padding:0}
     <div class="card"><div class="bar">
       <select id="fp"></select>
       <select id="fr"><option value="">ทุกกลุ่มผู้ตอบ</option></select><select id="fg"><option value="">ทุกชั้น</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="fk"><option value="">ทุกรหัสกลุ่มย่อย</option></select>
-      <select id="fc"><option value="">ทุกห้อง</option></select><button id="fgo">แสดงผล</button><button class="sec" id="fprint">🖨️ พิมพ์รายงาน / บันทึก PDF</button></div>
+      <select id="fc"><option value="">ทุกห้อง</option></select><button id="fgo">แสดงผล</button><button class="sec" id="xwide">⬇️ ข้อมูลดิบ (1 แถว = 1 ผู้ตอบ)</button><button class="sec" id="xstat">⬇️ สถิติรายข้อ</button><button class="sec" id="xbook">⬇️ รายการรหัสคำถาม</button><button class="sec" id="fprint">🖨️ พิมพ์รายงาน / บันทึก PDF</button></div>
       <div class="grid" id="cards"></div></div>
     <div class="card"><h2>สรุปรายแผนการเรียน</h2><div class="wide" id="bp"></div></div>
     <div class="card"><h2>สรุปรายด้าน</h2><div class="wide" id="bc"></div></div>
@@ -278,11 +278,12 @@ async function loadGroups() {
   $("#qgrp").innerHTML = cb("#qgrp", "qg"); $("#qna").innerHTML = cb("#qna", "qn");
   sg.forEach(v => { const e = document.querySelector(`input[name=qg][value="${v}"]`); if (e) e.checked = true; });
   sn.forEach(v => { const e = document.querySelector(`input[name=qn][value="${v}"]`); if (e) e.checked = true; });
-  $("#gl").innerHTML = `<table><tr><th>กลุ่ม</th><th>วิธียืนยันตัวตน</th><th>ตอบแล้ว (รอบที่เลือก)</th><th>สถานะระบบ</th><th>รอบนี้</th><th></th></tr>` + GROUPS.map(g =>
-    `<tr><td>${esc(g.icon || "")} <b>${esc(g.name)}</b> <span class="mu">(${esc(g.gkey)})</span></td><td>${KIND[g.kind] || g.kind}</td><td>${g.count}</td><td>${g.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
+  $("#gl").innerHTML = `<table><tr><th>กลุ่ม</th><th>วิธียืนยันตัวตน</th><th>ชั้นที่ตอบได้</th><th>ตอบแล้ว (รอบที่เลือก)</th><th>สถานะระบบ</th><th>รอบนี้</th><th></th></tr>` + GROUPS.map(g =>
+    `<tr><td>${esc(g.icon || "")} <b>${esc(g.name)}</b> <span class="mu">(${esc(g.gkey)})</span></td><td>${KIND[g.kind] || g.kind}</td><td>${g.kind === "roster" ? [1,2,3,4,5,6].map(n => `<label style="margin-right:6px;white-space:nowrap"><input type="checkbox" class="gg" data-g="${esc(g.gkey)}" value="${n}" ${(g.grades || []).includes(String(n)) ? "checked" : ""} onchange="saveGrades('${esc(g.gkey)}')"> ม.${n}</label>`).join("") + `<div class="mu">ไม่ติ๊ก = ทุกชั้น</div>` : "—"}</td><td>${g.count}</td><td>${g.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
     <td>${g.open ? "🟢 เปิดรับ" : "🔒 ปิดรับ"} <button class="sm sec" onclick="togGroup('${esc(g.gkey)}',${g.open ? 0 : 1})">${g.open ? "ปิดรอบนี้" : "เปิดรอบนี้"}</button></td>
     <td><button class="sm sec" onclick="editGroup('${esc(g.gkey)}')">แก้ไข</button></td></tr>`).join("") + `</table>`;
 }
+window.saveGrades = async k => { const v = [...document.querySelectorAll(`.gg[data-g="${k}"]:checked`)].map(x => x.value).join(","); try { await post({action: "setting_save", key: "grades_" + k, value: v}); } catch (e) { alert(e.message); } };
 window.togGroup = async (gkey, open) => { await post({action: "round_group_set", round_id: $("#rid").value, gkey, open}); loadGroups(); };
 window.editGroup = k => { const g = GROUPS.find(x => x.gkey === k); $("#gkey").value = g.gkey; $("#gkey").readOnly = true; $("#gname").value = g.name; $("#gicon").value = g.icon || ""; $("#gkind").value = g.kind; $("#gkind").disabled = g.kind === "roster"; $("#gact").checked = !!g.active; scrollTo(0, 0); };
 $("#gclr").onclick = () => { $("#gkey").value = ""; $("#gkey").readOnly = false; $("#gname").value = ""; $("#gicon").value = ""; $("#gkind").value = "code"; $("#gkind").disabled = false; $("#gact").checked = true; };
@@ -458,6 +459,49 @@ $("#csv").onclick = async () => {
   const x = document.createElement("a");
   x.href = URL.createObjectURL(new Blob(["﻿" + out.join("\n")], {type: "text/csv;charset=utf-8"}));
   x.download = "survey-results.csv"; x.click();
+};
+
+
+/* ---------- ส่งออกเพื่อวิเคราะห์ต่อ ---------- */
+const dlRows = (name, rows) => dl(name, rows.map(r => r.map(csvc).join(",")).join("\n"));
+async function expData() {
+  if (!GROUPS.length) await loadGroups();
+  const [q, r] = await Promise.all([api("questions"), api("responses", {round: $("#rid").value})]);
+  const rows = r.rows.map(x => { let a = {}; try { a = JSON.parse(x.answers); } catch {} return {...x, a}; });
+  const used = new Set(); rows.forEach(x => Object.keys(x.a).forEach(k => used.add(Number(k))));
+  return {qs: q.questions.filter(x => used.has(x.id)), rows, RN: $("#rid").selectedOptions[0].text.replace(" (ปัจจุบัน)", "").replace(" 🔒", "")};
+}
+const sdv = a => { if (a.length < 2) return ""; const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
+const cell = (q, v) => v == null ? "" : q.qtype === "scale" ? (v === 0 ? "" : v) : q.qtype === "plan" ? ((PLANS.find(p => p.id === Number(v)) || {}).name || v) : Array.isArray(v) ? v.join(" | ") : v;
+$("#xwide").onclick = async () => {
+  const {qs, rows, RN} = await expData();
+  dlRows("survey-raw-data.csv", [["รอบ", "วันที่", "กลุ่ม", "รหัสนักเรียน", "กลุ่มย่อย", "ชั้น", "ห้อง", "เพศ", "แผน", ...qs.map(q => "Q" + q.id), "ข้อเสนอแนะ"],
+    ...rows.map(r => [RN, r.created_at, gname(r.role), r.student_id || "", r.code_label || "", r.grade || "", r.class || "", r.gender || "", r.plan_name || "", ...qs.map(q => cell(q, r.a[q.id])), r.comment || ""])]);
+};
+$("#xbook").onclick = async () => {
+  const qs = (await api("questions")).questions;
+  dlRows("survey-codebook.csv", [["รหัส", "ด้าน", "ชนิด", "กลุ่มที่ตอบ", "ชั้น", "ข้อความ", "ตัวเลือก/หมายเหตุ"],
+    ...qs.map(q => ["Q" + q.id, catName(q.category_id), QT[q.qtype], q.for_groups.map(gname).join(", ") || "ทุกกลุ่ม", q.grades.map(g => "ม." + g).join(" ") || "ทุกชั้น", q.text,
+      q.qtype === "scale" ? "1=น้อยที่สุด … 5=มากที่สุด (ว่าง=ไม่ทราบ/ไม่ตอบ)" : (q.options || []).join(" | ")])]);
+};
+$("#xstat").onclick = async () => {
+  const {qs, rows, RN} = await expData(), out = [["รอบ", "รหัส", "ด้าน", "ข้อความ", "ชนิด", "กลุ่ม", "ตัวชี้วัด", "ค่า"]];
+  const gs = [["", "ทุกกลุ่ม"], ...GROUPS.map(g => [g.gkey, g.name])];
+  for (const q of qs) for (const [gk, gn] of gs) {
+    const rr = rows.filter(r => (!gk || r.role === gk) && r.a[q.id] != null); if (!rr.length) continue;
+    const base = [RN, "Q" + q.id, catName(q.category_id), q.text, QT[q.qtype], gn], add = (k, v) => out.push([...base, k, v]);
+    const vals = rr.map(r => r.a[q.id]);
+    if (q.qtype === "scale") {
+      const v = vals.filter(x => x >= 1), m = v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+      add("n", v.length); add("ค่าเฉลี่ย", m == null ? "" : m.toFixed(3)); add("S.D.", v.length > 1 ? sdv(v).toFixed(3) : ""); add("ระดับ", m == null ? "" : lvl(m));
+      for (let i = 1; i <= 5; i++) add("จำนวนตอบ " + i, v.filter(x => x === i).length); add("ไม่ทราบ", vals.filter(x => x === 0).length);
+    } else if (q.qtype === "text") add("จำนวนที่ตอบ", rr.length);
+    else {
+      const c = {}; vals.forEach(v => (Array.isArray(v) ? v : [v]).forEach(x => { const k = q.qtype === "plan" ? cell(q, x) : String(x).replace(/^(.*?): .*$/, (m, a) => (q.options || []).some(o => o.replace(/^\*/, "") === a) ? a : m); c[k] = (c[k] || 0) + 1; }));
+      add("n", rr.length); Object.entries(c).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => { add("จำนวน: " + k, n); add("ร้อยละ: " + k, (n / rr.length * 100).toFixed(1)); });
+    }
+  }
+  dlRows("survey-statistics.csv", out);
 };
 
 /* ---------- ตั้งค่า ---------- */

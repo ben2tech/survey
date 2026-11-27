@@ -46,7 +46,8 @@ export async function onRequestGet({ request, env }) {
     const g = (await DB.prepare("SELECT * FROM rgroups ORDER BY sort,gkey").all()).results;
     const off = new Set((await DB.prepare("SELECT gkey FROM round_groups WHERE round_id=? AND open=0").bind(rid).all()).results.map(x => x.gkey));
     const cnt = Object.fromEntries((await DB.prepare("SELECT role,COUNT(*) n FROM responses WHERE round_id=? GROUP BY role").bind(rid).all()).results.map(x => [x.role, x.n]));
-    return json({ groups: g.map(x => ({ ...x, open: off.has(x.gkey) ? 0 : 1, count: cnt[x.gkey] || 0 })) });
+    const gs = Object.fromEntries((await DB.prepare("SELECT key,value FROM settings WHERE key LIKE 'grades\\_%' ESCAPE '\\'").all()).results.map(x => [x.key, x.value]));
+    return json({ groups: g.map(x => ({ ...x, open: off.has(x.gkey) ? 0 : 1, count: cnt[x.gkey] || 0, grades: String(gs["grades_" + x.gkey] || "").split(",").filter(Boolean) })) });
   }
   if (act === "codes") {
     const r = await DB.prepare("SELECT c.*,(SELECT COUNT(*) FROM responses r WHERE r.code_id=c.id AND r.round_id=?) used FROM codes c ORDER BY c.gkey,c.label").bind(rid).all();
@@ -64,7 +65,7 @@ export async function onRequestGet({ request, env }) {
     return json(Object.fromEntries(r.map(x => [x.key, x.value])));
   }
   if (act === "responses") {
-    const r = await DB.prepare("SELECT r.id,r.student_id,r.role,r.class,r.grade,r.gender,r.answers,r.comment,r.created_at,p.name plan_name,c.label code_label FROM responses r LEFT JOIN plans p ON p.id=r.plan_id LEFT JOIN codes c ON c.id=r.code_id WHERE r.round_id=? ORDER BY r.id DESC LIMIT 3000").bind(rid).all();
+    const r = await DB.prepare("SELECT r.id,r.student_id,r.role,r.class,r.grade,r.gender,r.answers,r.comment,r.created_at,p.name plan_name,c.label code_label FROM responses r LEFT JOIN plans p ON p.id=r.plan_id LEFT JOIN codes c ON c.id=r.code_id WHERE r.round_id=? ORDER BY r.id DESC LIMIT 20000").bind(rid).all();
     return json({ rows: r.results });
   }
   if (act === "summary") {
@@ -297,7 +298,9 @@ export async function onRequestPost({ request, env }) {
       await DB.prepare("DELETE FROM codes WHERE id=?").bind(Number(b.id)).run(); return json({ ok: true });
     }
     case "setting_save": {
-      if (!["survey_open", "title", "school_name", "current_round", "consent_required", "consent_text"].includes(b.key)) return json({ error: "bad key" }, 400);
+      const gk = /^grades_[a-z][a-z0-9_]{1,19}$/.test(String(b.key));
+      if (!gk && !["survey_open", "title", "school_name", "current_round", "consent_required", "consent_text"].includes(b.key)) return json({ error: "bad key" }, 400);
+      if (gk && !/^([1-6](,[1-6]){0,5})?$/.test(String(b.value))) return json({ error: "ชั้นไม่ถูกต้อง" }, 400);
       if (b.key === "current_round" && !(await DB.prepare("SELECT id FROM rounds WHERE id=?").bind(Number(b.value)).first())) return json({ error: "ไม่พบรอบนี้" }, 400);
       await DB.prepare("INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)").bind(b.key, String(b.value).slice(0, b.key === "consent_text" ? 2000 : 120)).run();
       return json({ ok: true });
