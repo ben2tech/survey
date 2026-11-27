@@ -1,0 +1,2017 @@
+{
+"categories": [
+{
+"id": 101,
+"name": "ข้อมูลทั่วไป",
+"parent_id": null,
+"sort": 1
+},
+{
+"id": 102,
+"name": "ด้านบริบท (Context Evaluation)",
+"parent_id": null,
+"sort": 2
+},
+{
+"id": 103,
+"name": "ด้านปัจจัยนำเข้า (Input Evaluation)",
+"parent_id": null,
+"sort": 3
+},
+{
+"id": 104,
+"name": "ด้านกระบวนการ (Process Evaluation)",
+"parent_id": null,
+"sort": 4
+},
+{
+"id": 105,
+"name": "ด้านผลผลิตและผลลัพธ์ (Product & Outcome Evaluation)",
+"parent_id": null,
+"sort": 5
+},
+{
+"id": 106,
+"name": "รายวิชาเพิ่มเติมตามจุดเน้นและวิชาเลือกเสรี",
+"parent_id": null,
+"sort": 6
+},
+{
+"id": 107,
+"name": "ข้อมูลเชิงคุณภาพเพื่อการพัฒนา",
+"parent_id": null,
+"sort": 7
+},
+{
+"id": 111,
+"name": "จุดมุ่งหมายและโครงสร้างหลักสูตร",
+"parent_id": 103,
+"sort": 1
+},
+{
+"id": 112,
+"name": "โครงสร้างและรายวิชา",
+"parent_id": 103,
+"sort": 2
+},
+{
+"id": 113,
+"name": "เนื้อหาสาระและคำอธิบายรายวิชา",
+"parent_id": 103,
+"sort": 3
+},
+{
+"id": 114,
+"name": "ครูผู้สอนและทรัพยากร",
+"parent_id": 103,
+"sort": 4
+}
+],
+"questions": [
+{
+"qtype": "single",
+"text": "สถานะผู้ตอบแบบสอบถาม",
+"for_groups": [
+"staff"
+],
+"options": [
+"ครูผู้สอน",
+"คณะกรรมการ",
+"ผู้บริหารสถานศึกษา",
+"รองผู้บริหาร",
+"หัวหน้า / ประธานแผนการเรียน",
+"คณะกรรมการประจำแผนการเรียน"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1001,
+"sort": 10,
+"category_id": 101
+},
+{
+"qtype": "single",
+"text": "เพศ",
+"for_groups": [
+"staff"
+],
+"options": [
+"ชาย",
+"หญิง"
+],
+"field": "gender",
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"id": 1002,
+"sort": 20,
+"category_id": 101
+},
+{
+"qtype": "multi",
+"text": "กลุ่มสาระการเรียนรู้ที่สอน (เลือกได้มากกว่า 1 ข้อ)",
+"for_groups": [
+"staff"
+],
+"required": 0,
+"options": [
+"ภาษาไทย",
+"คณิตศาสตร์",
+"วิทยาศาสตร์",
+"เทคโนโลยี",
+"สังคมศึกษาฯ",
+"ศิลปะ",
+"การงานอาชีพ",
+"ภาษาต่างประเทศ",
+"*อื่น ๆ ระบุ"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1003,
+"sort": 30,
+"category_id": 101
+},
+{
+"qtype": "multi",
+"text": "ระดับชั้นที่สอน (เลือกได้มากกว่า 1 ระดับ)",
+"for_groups": [
+"staff"
+],
+"required": 0,
+"options": [
+"ม.1",
+"ม.2",
+"ม.3",
+"ม.4",
+"ม.5",
+"ม.6"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1004,
+"sort": 40,
+"category_id": 101
+},
+{
+"qtype": "single",
+"text": "ประสบการณ์ที่เกี่ยวข้องกับแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": [
+"น้อยกว่า 1 ปี",
+"1–3 ปี",
+"มากกว่า 3 ปี"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1005,
+"sort": 50,
+"category_id": 101
+},
+{
+"qtype": "plan",
+"text": "แผนการเรียนหลักที่รับผิดชอบ",
+"for_groups": [
+"staff"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1006,
+"sort": 60,
+"category_id": 101
+},
+{
+"qtype": "single",
+"text": "แผนการศึกษาต่อหลังจบ ม.3",
+"for_groups": [
+"student"
+],
+"grades": [
+"1",
+"2",
+"3"
+],
+"options": [
+"ม.ปลาย โรงเรียนเดิม แผนวิทย์-คณิต",
+"ม.ปลาย โรงเรียนเดิม แผนศิลป์-สังคม-ธุรกิจ",
+"ม.ปลาย โรงเรียนอื่น แผนวิทย์-คณิต",
+"ม.ปลาย โรงเรียนอื่น แผนศิลป์-สังคม-ธุรกิจ",
+"อาชีวะ (ปวช. / ทวิศึกษา)",
+"โรงเรียนเฉพาะทาง",
+"ประกอบอาชีพ",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1007,
+"sort": 70,
+"category_id": 101
+},
+{
+"qtype": "single",
+"text": "แผนการศึกษาต่อหลังจบ ม.6",
+"for_groups": [
+"student"
+],
+"grades": [
+"4",
+"5",
+"6"
+],
+"options": [
+"ศึกษาต่อมหาวิทยาลัยในประเทศ (TCAS)",
+"ศึกษาต่อต่างประเทศ",
+"ศึกษาต่อสายอาชีพ/สถาบันเฉพาะทาง (เช่น ปวส. โรงเรียนนายร้อย พยาบาล/ผู้ช่วยพยาบาล)",
+"หลักสูตรอบรมระยะสั้น (เช่น ช่างตัดผม ช่างเสริมสวย ฯลฯ)",
+"ประกอบอาชีพ (ทำงาน/ธุรกิจส่วนตัว)",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1008,
+"sort": 80,
+"category_id": 101
+},
+{
+"qtype": "multi",
+"text": "กลุ่มสาขาที่สนใจศึกษาต่อ (เฉพาะผู้ที่เลือกศึกษาต่อมหาวิทยาลัย)",
+"for_groups": [
+"student"
+],
+"grades": [
+"4",
+"5",
+"6"
+],
+"show_if": {
+"q": 1008,
+"in": [
+"ศึกษาต่อมหาวิทยาลัยในประเทศ (TCAS)",
+"ศึกษาต่อต่างประเทศ"
+]
+},
+"options": [
+"แพทยศาสตร์ / ทันตแพทย์ / เภสัช / สัตวแพทย์",
+"พยาบาล / สาธารณสุข / สหเวชศาสตร์",
+"วิศวกรรมศาสตร์",
+"คอมพิวเตอร์ / AI / วิทยาการข้อมูล / ดิจิทัล",
+"วิทยาศาสตร์ / คณิตศาสตร์ / สถิติ",
+"เกษตร / อาหาร / สิ่งแวดล้อม",
+"สถาปัตยกรรม / การออกแบบ / ศิลปกรรม",
+"บริหารธุรกิจ / บัญชี / เศรษฐศาสตร์",
+"นิเทศศาสตร์ / สื่อ / ดิจิทัลคอนเทนต์",
+"ครุศาสตร์ / ศึกษาศาสตร์",
+"มนุษยศาสตร์ / ภาษา / สังคมศาสตร์ / รัฐศาสตร์ / นิติศาสตร์",
+"ท่องเที่ยว / การโรงแรม / การบิน",
+"กีฬา / พลศึกษา / ดนตรี / นาฏศิลป์",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"required": 1,
+"field": "",
+"id": 1009,
+"sort": 90,
+"category_id": 101
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนของโรงเรียนตอบสนองทิศทางการศึกษา การเปลี่ยนแปลงยุคดิจิทัล ส่งเสริมทักษะแห่งอนาคต และส่งเสริมการศึกษาต่อในระดับที่สูงขึ้น",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1010,
+"sort": 100,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนสอดคล้องกับบริบทพื้นที่และโอกาสทางอาชีพในจังหวัดเขตพัฒนาพิเศษภาคตะวันออก (EEC)",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1011,
+"sort": 110,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "บริบทและบรรยากาศของโรงเรียนเอื้อต่อการจัดการเรียนรู้ตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1012,
+"sort": 120,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "ผู้บริหารมีนโยบายและการสนับสนุนที่ชัดเจนต่อการพัฒนาตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1013,
+"sort": 130,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรมีความเหมาะสมกับบริบทของผู้เรียนและชุมชนโดยรอบ",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1014,
+"sort": 140,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "โรงเรียนมีบรรยากาศและสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ตามแผนการเรียนอย่างจริงจัง",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1015,
+"sort": 150,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนมีความเหมาะสมกับบริบทของผู้เรียนและชุมชนโดยรอบ",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1016,
+"sort": 160,
+"category_id": 102
+},
+{
+"qtype": "scale",
+"text": "จุดมุ่งหมายของหลักสูตรตามแผนการเรียนมีความชัดเจนและครูผู้สอนเข้าใจทิศทางการพัฒนาผู้เรียนตรงกัน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1017,
+"sort": 170,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนมุ่งพัฒนาความรู้พื้นฐานตามแผนการเรียนอย่างเข้มข้น",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1018,
+"sort": 180,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนส่งเสริมทักษะสำคัญ เช่น การคิดวิเคราะห์ การแก้ปัญหา การใช้เหตุผลเชิงตรรกะ การทำงานเป็นทีม และการสื่อสารทางภาษา",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1019,
+"sort": 190,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนมีการเตรียมความพร้อมด้านสมรรถนะที่จำเป็นต่อการเรียนในระดับที่สูงขึ้น",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1020,
+"sort": 200,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "จุดมุ่งหมายของหลักสูตรมีความชัดเจนและนักเรียนเข้าใจทิศทางการพัฒนาผู้เรียน",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1021,
+"sort": 210,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรมุ่งพัฒนาความรู้พื้นฐานตามแผนการเรียนอย่างเข้มข้น",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1023,
+"sort": 230,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรส่งเสริมทักษะสำคัญ เช่น การคิดวิเคราะห์ การแก้ปัญหา การใช้เหตุผลเชิงตรรกะ การทำงานเป็นทีม และการสื่อสารทางภาษา",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1024,
+"sort": 240,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรเตรียมความพร้อมด้านสมรรถนะที่จำเป็นต่อการเรียนในระดับที่สูงขึ้น",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1025,
+"sort": 250,
+"category_id": 111
+},
+{
+"qtype": "scale",
+"text": "โครงสร้างหลักสูตร จำนวนรายวิชา และชั่วโมงเรียน มีความเหมาะสมกับช่วงวัยและศักยภาพของผู้เรียน",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1026,
+"sort": 260,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "รายวิชาเพิ่มเติมและกิจกรรมเสริมหลักสูตรช่วยเสริมศักยภาพและความถนัดของผู้เรียน",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1027,
+"sort": 270,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "การจัดลำดับรายวิชาในแต่ละภาคเรียนมีความต่อเนื่องและส่งเสริมความเข้าใจอย่างเป็นระบบ",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1028,
+"sort": 280,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "รายวิชาเพิ่มเติมช่วยเสริมความเป็นเลิศทางวิชาการและความถนัดเฉพาะด้านตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1029,
+"sort": 290,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรเปิดโอกาสให้ครูออกแบบกิจกรรมหรือรายวิชาเพิ่มเติมตามบริบทและศักยภาพผู้เรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1030,
+"sort": 300,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "รายวิชาเพิ่มเติมช่วยเสริมความลึกทางวิชาการและความถนัดเฉพาะด้านตามแผนการเรียน",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1031,
+"sort": 310,
+"category_id": 112
+},
+{
+"qtype": "scale",
+"text": "เนื้อหาสาระของรายวิชามีความสอดคล้องกับจุดมุ่งหมายของหลักสูตรตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1032,
+"sort": 320,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "คำอธิบายรายวิชามีความชัดเจนและสามารถนำไปใช้วางแผนการสอนได้จริง",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1033,
+"sort": 330,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "เนื้อหามีความทันสมัยและเชื่อมโยงกับการนำไปใช้ในชีวิตประจำวัน",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1034,
+"sort": 340,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "เนื้อหาส่งเสริมการบูรณาการความรู้ด้านต่าง ๆ เข้าด้วยกันได้",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1035,
+"sort": 350,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "ระดับความยากง่ายของเนื้อหามีความเหมาะสมกับศักยภาพของผู้เรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1036,
+"sort": 360,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "เนื้อหาสามารถนำไปต่อยอดในการเรียนระดับที่สูงขึ้นได้",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1037,
+"sort": 370,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "ระดับความยากของเนื้อหามีความเหมาะสมกับศักยภาพของผู้เรียน",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1038,
+"sort": 380,
+"category_id": 113
+},
+{
+"qtype": "scale",
+"text": "ครูผู้สอนมีความรู้ความสามารถตรงตามสาขาวิชาและรายวิชาที่รับผิดชอบ",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1039,
+"sort": 390,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "การจัดสรรครูและภาระงานเอื้อต่อการจัดการเรียนการสอนตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1040,
+"sort": 400,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "ครูมีโอกาสได้รับการพัฒนาวิชาชีพเพื่อรองรับการสอนในแผนการเรียนที่รับผิดชอบ",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1041,
+"sort": 410,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "โรงเรียนมีการสนับสนุนสื่อ อุปกรณ์ ห้องปฏิบัติการ และเทคโนโลยีเพื่อการจัดการเรียนรู้ที่เพียงพอ เหมาะสม และทันสมัย",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1042,
+"sort": 420,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "โรงเรียนสนับสนุนกิจกรรมเสริมหลักสูตร เช่น ค่ายวิชาการ หรือการแข่งขัน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1043,
+"sort": 430,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "โดยภาพรวมครูผู้สอนมีความรู้ความสามารถในการจัดการเรียนรู้",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1044,
+"sort": 440,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "ครูมีการใช้เทคโนโลยีดิจิทัลที่ช่วยให้เข้าใจเนื้อหาที่ซับซ้อนได้ดีขึ้น",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1045,
+"sort": 450,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "โรงเรียนมีสื่อ อุปกรณ์ ห้องปฏิบัติการ และเทคโนโลยีดิจิทัลเพื่อสนับสนุนการเรียนรู้ที่เพียงพอ เหมาะสม และทันสมัย",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1047,
+"sort": 470,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "นักเรียนรับรู้ว่าโรงเรียนสนับสนุนกิจกรรมพิเศษทางวิชาการ เช่น ค่ายวิชาการ หรือการแข่งขัน",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1048,
+"sort": 480,
+"category_id": 114
+},
+{
+"qtype": "scale",
+"text": "การจัดการเรียนการสอนเปิดโอกาสให้นักเรียนมีส่วนร่วมอย่างกระตือรือร้น",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1050,
+"sort": 500,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "กิจกรรมการเรียนรู้เน้นการคิดวิเคราะห์และการแก้ปัญหาจากสถานการณ์จริง",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1051,
+"sort": 510,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "นักเรียนได้เรียนรู้ผ่านกิจกรรมที่เน้นการคิดวิเคราะห์และการปฏิบัติจริง",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1052,
+"sort": 520,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "การเรียนการสอนเชื่อมโยงความรู้กับสถานการณ์จริง ชีวิตประจำวัน หรือการศึกษาต่อ",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1054,
+"sort": 540,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "รูปแบบการเรียนรู้มีความหลากหลาย เช่น การทดลอง โครงงาน การอภิปราย",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1055,
+"sort": 550,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "มีการวัดและประเมินผลผู้เรียนอย่างเป็นระบบ หลากหลาย และครอบคลุมครบทุกด้าน",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1056,
+"sort": 560,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "มีการรายงานผลการเรียนให้นักเรียนได้ทราบ เปิดโอกาสให้นักเรียนได้มีส่วนร่วมในการวัดและประเมินผล",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1057,
+"sort": 570,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "ครูมีการใช้ผลการประเมินเพื่อปรับปรุงการจัดการเรียนรู้",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1058,
+"sort": 580,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "ครูมีการแลกเปลี่ยนเรียนรู้ (PLC) และทำงานร่วมกันในการพัฒนาการสอน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1059,
+"sort": 590,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "ผู้บริหารมีการกำกับ ติดตาม และสนับสนุนการดำเนินงานของ หลักสูตร/แผนการเรียน อย่างต่อเนื่อง",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1060,
+"sort": 600,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "นักเรียนนำผลการวัดและประเมินในชั้นเรียนไปใช้ปรับปรุงการเรียนรู้ของตนเอง",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1061,
+"sort": 610,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "กิจกรรมเสริมหลักสูตร (เช่น ค่ายวิชาการ หรือการศึกษาดูงาน) ช่วยส่งเสริมให้นักเรียนมีความเชี่ยวชาญเฉพาะด้าน",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1063,
+"sort": 630,
+"category_id": 104
+},
+{
+"qtype": "scale",
+"text": "คุณภาพผู้เรียนเป็นไปตามจุดมุ่งหมายของหลักสูตรตามแผนการเรียน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1064,
+"sort": 640,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "ผู้เรียนมีความพร้อมในการเรียนต่อในระดับที่สูงขึ้น",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1065,
+"sort": 650,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "ผู้เรียนสามารถประยุกต์ใช้ความรู้ในชีวิตจริงและในการสร้างสรรค์ผลงานได้",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1066,
+"sort": 660,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "นักเรียนมีความรู้พื้นฐานตามมาตรฐานหลักสูตร",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [
+"3",
+"6"
+],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1067,
+"sort": 670,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "นักเรียนมีทักษะการคิดวิเคราะห์และการแก้ปัญหาอย่างเป็นระบบ",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1069,
+"sort": 690,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "นักเรียนมีความมั่นใจและพร้อมในการเรียนต่อในระดับที่สูงขึ้น",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1071,
+"sort": 710,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "นักเรียนสามารถประยุกต์ใช้ความรู้ในชีวิตจริงและในการสร้างสรรค์ผลงานได้",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1073,
+"sort": 730,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "กิจกรรมเสริมหลักสูตรช่วยสร้างแรงบันดาลใจในการเรียนและการศึกษาต่อ",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1075,
+"sort": 750,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรช่วยให้นักเรียนมีเป้าหมายการเรียนและเส้นทางอาชีพที่ชัดเจน",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1076,
+"sort": 760,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "โดยภาพรวมหลักสูตรของแผนการเรียนนี้มีคุณภาพและควรพัฒนาต่อเนื่อง",
+"for_groups": [
+"staff"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1077,
+"sort": 770,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "หลักสูตรตามแผนการเรียนช่วยให้นักเรียนมีเป้าหมายการเรียนและเส้นทางอาชีพที่ชัดเจน",
+"for_groups": [
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1078,
+"sort": 780,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "นักเรียนเห็นว่าหลักสูตรตามแผนการเรียนของตนเองช่วยเพิ่มโอกาสทางการศึกษาในอนาคต",
+"for_groups": [
+"student"
+],
+"na_groups": [],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1079,
+"sort": 790,
+"category_id": 105
+},
+{
+"qtype": "scale",
+"text": "รายวิชาเพิ่มเติมตามจุดเน้น (คอมพิวเตอร์และเทคโนโลยี) มีความเหมาะสม",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1081,
+"sort": 810,
+"category_id": 106
+},
+{
+"qtype": "scale",
+"text": "รายวิชาเพิ่มเติมตามจุดเน้น (IS/นวัตกรรม) มีความเหมาะสม",
+"for_groups": [
+"staff",
+"student"
+],
+"na_groups": [
+"parent"
+],
+"grades": [],
+"options": null,
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1082,
+"sort": 820,
+"category_id": 106
+},
+{
+"qtype": "single",
+"text": "ท่านเห็นว่าควรจัดให้มีรายวิชาเลือกเสรีหรือไม่ (ควรมี/ไม่ควรมี)",
+"for_groups": [
+"staff",
+"student"
+],
+"options": [
+"ควรมี",
+"ไม่ควรมี"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": "",
+"id": 1083,
+"sort": 830,
+"category_id": 106
+},
+{
+"qtype": "single",
+"text": "รายวิชาเลือกเสรีตรงตามความถนัดและความสนใจของผู้เรียนหรือไม่",
+"for_groups": [
+"staff",
+"student"
+],
+"options": [
+"ตรงตามความถนัดและความสนใจ",
+"ไม่ตรงตามความถนัดและความสนใจ"
+],
+"show_if": {
+"q": 1083,
+"in": [
+"ควรมี"
+]
+},
+"na_groups": [],
+"grades": [],
+"required": 1,
+"field": "",
+"id": 1084,
+"sort": 840,
+"category_id": 106
+},
+{
+"qtype": "single",
+"text": "กรณีเห็นว่าไม่ควรมีรายวิชาเลือกเสรี ท่านเห็นว่าควรดำเนินการอย่างไร",
+"for_groups": [
+"staff",
+"student"
+],
+"options": [
+"ควรจัดเป็นรายวิชาเพิ่มเติมตามแผนการเรียน",
+"ควรนำออกจากหลักสูตร"
+],
+"show_if": {
+"q": 1083,
+"in": [
+"ไม่ควรมี"
+]
+},
+"na_groups": [],
+"grades": [],
+"required": 1,
+"field": "",
+"id": 1085,
+"sort": 850,
+"category_id": 106
+},
+{
+"qtype": "text",
+"text": "จุดเด่นของหลักสูตรตามแผนการเรียนที่ควรรักษาไว้",
+"for_groups": [
+"staff",
+"student"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1086,
+"sort": 860,
+"category_id": 107
+},
+{
+"qtype": "text",
+"text": "ปัญหา อุปสรรค หรือข้อจำกัดในการจัดการเรียนการสอนในหลักสูตรตามแผนการเรียนนี้",
+"for_groups": [
+"staff"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1087,
+"sort": 870,
+"category_id": 107
+},
+{
+"qtype": "text",
+"text": "ปัญหาหรืออุปสรรคที่พบจากการเรียนในแผนของตนเอง",
+"for_groups": [
+"student"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1088,
+"sort": 880,
+"category_id": 107
+},
+{
+"qtype": "text",
+"text": "ข้อเสนอแนะในการปรับปรุงโครงสร้างหลักสูตร รายวิชา การจัดการเรียนรู้ หรือกิจกรรมเสริมหลักสูตร",
+"for_groups": [
+"staff"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1090,
+"sort": 900,
+"category_id": 107
+},
+{
+"qtype": "text",
+"text": "รายวิชา ทักษะ หรือกิจกรรมที่ควรลด เพิ่ม หรือปรับปรุงในหลักสูตรรุ่นต่อไป (โปรดระบุอย่างชัดเจน)",
+"for_groups": [
+"student"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1091,
+"sort": 910,
+"category_id": 107
+},
+{
+"qtype": "text",
+"text": "ข้อเสนอแนะเพิ่มเติม",
+"for_groups": [
+"staff",
+"student"
+],
+"required": 0,
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"field": "",
+"id": 1092,
+"sort": 920,
+"category_id": 107
+},
+{
+"id": 1101,
+"category_id": 101,
+"sort": 110,
+"text": "การติดตามและสนับสนุนการเรียนของบุตรหลาน",
+"qtype": "single",
+"for_groups": [
+"parent"
+],
+"options": [
+"ติดตามอย่างใกล้ชิด",
+"ติดตามเป็นบางครั้ง",
+"ติดตามน้อย"
+],
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1102,
+"category_id": 101,
+"sort": 120,
+"text": "ความคาดหวังของผู้ปกครองต่อการศึกษาต่อของบุตรหลานหลังจบ ม.3 (เลือกได้มากกว่า 1 ข้อ)",
+"qtype": "multi",
+"for_groups": [
+"parent"
+],
+"options": [
+"ม.ปลาย โรงเรียนเดิม แผนวิทย์-คณิต",
+"ม.ปลาย โรงเรียนเดิม แผนศิลป์-สังคม-ธุรกิจ",
+"ม.ปลาย โรงเรียนอื่น แผนวิทย์-คณิต",
+"ม.ปลาย โรงเรียนอื่น แผนศิลป์-สังคม-ธุรกิจ",
+"อาชีวะ (ปวช. / ทวิศึกษา)",
+"โรงเรียนเฉพาะทาง",
+"ประกอบอาชีพ",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"grades": [
+"1",
+"2",
+"3"
+],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1103,
+"category_id": 101,
+"sort": 130,
+"text": "ความคาดหวังของผู้ปกครองต่อการศึกษาต่อของบุตรหลานหลังจบ ม.6 (เลือกได้มากกว่า 1 ข้อ)",
+"qtype": "multi",
+"for_groups": [
+"parent"
+],
+"options": [
+"ศึกษาต่อมหาวิทยาลัยในประเทศ (TCAS)",
+"ศึกษาต่อต่างประเทศ",
+"ศึกษาต่อสายอาชีพ/สถาบันเฉพาะทาง (เช่น ปวส. โรงเรียนนายร้อย พยาบาล/ผู้ช่วยพยาบาล)",
+"หลักสูตรอบรมระยะสั้น (เช่น ช่างตัดผม ช่างเสริมสวย ฯลฯ)",
+"ประกอบอาชีพ (ทำงาน/ธุรกิจส่วนตัว)",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"grades": [
+"4",
+"5",
+"6"
+],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1104,
+"category_id": 101,
+"sort": 140,
+"text": "กลุ่มสาขาที่สนใจให้บุตรหลานศึกษาต่อ (เฉพาะผู้ที่เลือกศึกษาต่อมหาวิทยาลัย)",
+"qtype": "multi",
+"for_groups": [
+"parent"
+],
+"options": [
+"แพทยศาสตร์ / ทันตแพทย์ / เภสัช / สัตวแพทย์",
+"พยาบาล / สาธารณสุข / สหเวชศาสตร์",
+"วิศวกรรมศาสตร์",
+"คอมพิวเตอร์ / AI / วิทยาการข้อมูล / ดิจิทัล",
+"วิทยาศาสตร์ / คณิตศาสตร์ / สถิติ",
+"เกษตร / อาหาร / สิ่งแวดล้อม",
+"สถาปัตยกรรม / การออกแบบ / ศิลปกรรม",
+"บริหารธุรกิจ / บัญชี / เศรษฐศาสตร์",
+"นิเทศศาสตร์ / สื่อ / ดิจิทัลคอนเทนต์",
+"ครุศาสตร์ / ศึกษาศาสตร์",
+"มนุษยศาสตร์ / ภาษา / สังคมศาสตร์ / รัฐศาสตร์ / นิติศาสตร์",
+"ท่องเที่ยว / การโรงแรม / การบิน",
+"กีฬา / พลศึกษา / ดนตรี / นาฏศิลป์",
+"*อื่น ๆ ระบุ",
+"ยังไม่แน่ใจ"
+],
+"na_groups": [],
+"grades": [
+"4",
+"5",
+"6"
+],
+"show_if": {
+"q": 1103,
+"in": [
+"ศึกษาต่อมหาวิทยาลัยในประเทศ (TCAS)",
+"ศึกษาต่อต่างประเทศ"
+]
+},
+"required": 1,
+"field": ""
+},
+{
+"id": 1111,
+"category_id": 102,
+"sort": 900,
+"text": "แผนการเรียนของโรงเรียนตอบสนองทิศทางการศึกษา การเปลี่ยนแปลงยุคดิจิทัล ส่งเสริมทักษะแห่งอนาคต และส่งเสริมการศึกษาต่อในระดับที่สูงขึ้น",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1112,
+"category_id": 102,
+"sort": 910,
+"text": "แผนการเรียนสอดคล้องกับบริบทพื้นที่และโอกาสทางอาชีพในจังหวัดเขตพัฒนาพิเศษภาคตะวันออก (EEC)",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1113,
+"category_id": 102,
+"sort": 920,
+"text": "โรงเรียนมีบรรยากาศและสภาพแวดล้อมที่เอื้อต่อการเรียนรู้",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1114,
+"category_id": 102,
+"sort": 930,
+"text": "ผู้ปกครองรับรู้ว่าโรงเรียนให้ความสำคัญและสนับสนุนการศึกษาอย่างจริงจัง",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1115,
+"category_id": 111,
+"sort": 900,
+"text": "จุดมุ่งหมายของแผนการเรียนมีความชัดเจนและผู้ปกครองเข้าใจทิศทางการพัฒนาผู้เรียน",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1116,
+"category_id": 111,
+"sort": 910,
+"text": "โครงสร้างหลักสูตร จำนวนรายวิชา และชั่วโมงเรียน มีความเหมาะสมกับช่วงวัยและศักยภาพของผู้เรียน",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1117,
+"category_id": 111,
+"sort": 920,
+"text": "รายวิชาเพิ่มเติมและกิจกรรมเสริมหลักสูตรช่วยเสริมศักยภาพและความถนัดของผู้เรียน",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1118,
+"category_id": 114,
+"sort": 900,
+"text": "ครูผู้สอนมีความรู้ความสามารถในการจัดการเรียนรู้",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1119,
+"category_id": 114,
+"sort": 910,
+"text": "โรงเรียนมีสื่อ อุปกรณ์ ห้องปฏิบัติการ และเทคโนโลยีดิจิทัลเพื่อสนับสนุนการเรียนรู้ที่เพียงพอและเหมาะสม",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1120,
+"category_id": 114,
+"sort": 920,
+"text": "โรงเรียนจัดกิจกรรมเสริมหลักสูตร เช่น ค่าย โครงงาน หรือการแข่งขันเพื่อส่งเสริมศักยภาพของผู้เรียน",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1121,
+"category_id": 104,
+"sort": 900,
+"text": "กระบวนการจัดการเรียนการสอนเน้นการมีส่วนร่วม เปิดโอกาสให้ผู้เรียนได้ลงมือปฏิบัติ หรือเชื่อมโยงสถานการณ์จริง",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1122,
+"category_id": 104,
+"sort": 910,
+"text": "กิจกรรมเสริมหลักสูตร (เช่น ค่ายวิชาการ หรือการศึกษาดูงาน) และกิจกรรมพัฒนาผู้เรียนช่วยส่งเสริมให้บุตรหลานมีความเชี่ยวชาญเฉพาะด้านและเสริมสร้างเจตคติที่ดีต่ออาชีพ",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1123,
+"category_id": 104,
+"sort": 920,
+"text": "โรงเรียนมีการสื่อสารข้อมูลด้านการเรียนของผู้เรียนให้ผู้ปกครองรับทราบอย่างสม่ำเสมอ และเปิดโอกาสให้ติดต่อหรือให้ข้อเสนอแนะต่อโรงเรียนได้สะดวก",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1124,
+"category_id": 105,
+"sort": 900,
+"text": "ผู้เรียนมีความรู้พื้นฐาน ทักษะการคิดวิเคราะห์ การแก้ปัญหา และการเรียนรู้ด้วยตนเองเหมาะสมกับระดับชั้น",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1125,
+"category_id": 105,
+"sort": 910,
+"text": "ผู้เรียนสามารถนำความรู้ไปประยุกต์ใช้ในชีวิตประจำวันได้",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1126,
+"category_id": 105,
+"sort": 920,
+"text": "ผู้เรียนมีความพร้อมสำหรับการศึกษาต่อในระดับที่สูงขึ้น",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1127,
+"category_id": 105,
+"sort": 930,
+"text": "หลักสูตรช่วยให้ผู้เรียนมีเป้าหมายและทิศทางการเรียนในอนาคตที่ชัดเจน",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1128,
+"category_id": 105,
+"sort": 940,
+"text": "โดยภาพรวม ผู้ปกครองมีความพึงพอใจต่อคุณภาพของหลักสูตร",
+"qtype": "scale",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 1,
+"field": ""
+},
+{
+"id": 1129,
+"category_id": 107,
+"sort": 950,
+"text": "จุดเด่นของหลักสูตรที่ท่านเห็นว่าช่วยพัฒนาบุตรหลานได้ดี",
+"qtype": "text",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 0,
+"field": ""
+},
+{
+"id": 1130,
+"category_id": 107,
+"sort": 960,
+"text": "ปัญหา ความกังวล หรืออุปสรรคที่ท่านพบเกี่ยวกับการเรียนของบุตรหลาน",
+"qtype": "text",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 0,
+"field": ""
+},
+{
+"id": 1131,
+"category_id": 107,
+"sort": 970,
+"text": "สิ่งที่ผู้ปกครองเห็นว่าควรปรับปรุงหรือพัฒนาในหลักสูตรรุ่นต่อไป",
+"qtype": "text",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 0,
+"field": ""
+},
+{
+"id": 1132,
+"category_id": 107,
+"sort": 980,
+"text": "ข้อเสนอแนะเพิ่มเติมสำหรับโรงเรียน ผู้บริหาร หรือครูผู้สอน",
+"qtype": "text",
+"for_groups": [
+"parent"
+],
+"options": null,
+"na_groups": [],
+"grades": [],
+"show_if": null,
+"required": 0,
+"field": ""
+}
+]
+}

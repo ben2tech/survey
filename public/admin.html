@@ -77,7 +77,7 @@ body{padding:0}
 <div id="app" class="hide">
   <div class="topbar"><h1>⚙️ ระบบจัดการแบบสอบถาม</h1><div class="bar" style="margin:0"><span class="mu">รอบการประเมิน</span><select id="rid"></select><button class="sec" id="out">ออกจากระบบ</button></div></div>
   <div class="tabs" id="tabs">
-    <button data-t="sum" class="on">📊 สรุปผล</button><button data-t="round">🗓️ รอบการประเมิน</button><button data-t="plan">🏫 แผนการเรียน</button>
+    <button data-t="sum" class="on">📊 สรุปผล</button><button data-t="round">🗓️ รอบการประเมิน</button><button data-t="groups">👥 กลุ่มผู้ตอบ</button><button data-t="codes">🔑 รหัสเข้าร่วม</button><button data-t="plan">🏫 แผนการเรียน</button>
     <button data-t="q">📝 คำถาม</button><button data-t="stu">👩‍🎓 รายชื่อนักเรียน</button><button data-t="data">🗂️ ข้อมูลผู้ตอบ</button><button data-t="set">⚙️ ตั้งค่า</button>
   </div>
 
@@ -85,15 +85,17 @@ body{padding:0}
     <div id="phead" class="print-only"></div>
     <div class="card"><div class="bar">
       <select id="fp"></select>
-      <select id="fr"><option value="">ทุกผู้ตอบ</option><option value="student">นักเรียน</option><option value="parent">ผู้ปกครอง</option></select>
+      <select id="fr"><option value="">ทุกกลุ่มผู้ตอบ</option></select><select id="fg"><option value="">ทุกชั้น</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="fk"><option value="">ทุกรหัสกลุ่มย่อย</option></select>
       <select id="fc"><option value="">ทุกห้อง</option></select><button id="fgo">แสดงผล</button><button class="sec" id="fprint">🖨️ พิมพ์รายงาน / บันทึก PDF</button></div>
       <div class="grid" id="cards"></div></div>
     <div class="card"><h2>สรุปรายแผนการเรียน</h2><div class="wide" id="bp"></div></div>
     <div class="card"><h2>สรุปรายด้าน</h2><div class="wide" id="bc"></div></div>
+    <div class="card"><h2>จำนวนผู้ตอบแยกกลุ่ม / เพศ</h2><div class="wide" id="bg"></div></div>
+    <div class="card"><h2>ความคืบหน้ารายกลุ่มย่อย (รหัสเข้าร่วม)</h2><div class="wide" id="bcode"></div></div>
     <div class="card"><h2>สรุปรายห้อง</h2><div class="wide" id="bk"></div></div>
     <div class="card"><h2>แนวโน้มข้ามรอบการประเมิน</h2><div class="wide" id="tr"></div></div>
     <div class="card"><h2>อัตราการตอบตามรายชื่อนักเรียน</h2><div class="wide" id="rt"></div></div>
-    <div class="card"><h2>ค่าเฉลี่ยรายข้อ</h2><p class="mu">แถบสี: <span style="color:#dc2626">■</span>1 <span style="color:#f97316">■</span>2 <span style="color:#eab308">■</span>3 <span style="color:#84cc16">■</span>4 <span style="color:#16a34a">■</span>5</p><div class="wide" id="bq"></div></div>
+    <div class="card"><h2>ผลรายข้อ</h2><p class="mu">ข้อแบบคะแนน แถบสี: <span style="color:#dc2626">■</span>1 <span style="color:#f97316">■</span>2 <span style="color:#eab308">■</span>3 <span style="color:#84cc16">■</span>4 <span style="color:#16a34a">■</span>5</p><div class="wide" id="bq"></div></div>
     <div class="card"><h2>จำนวนผู้ตอบ 14 วันล่าสุด</h2><div class="col" id="dl"></div></div>
     <div class="card"><h2>ข้อเสนอแนะ</h2><div id="cl"></div></div>
   </section>
@@ -105,29 +107,55 @@ body{padding:0}
     <div class="card wide" id="rl"></div>
   </section>
 
+  <section id="t-groups" class="hide">
+    <div class="card"><h2>เพิ่ม / แก้ไขกลุ่มผู้ตอบ</h2>
+      <p class="mu">นักเรียนและผู้ปกครองยืนยันด้วยรหัสนักเรียนในรายชื่อ · กลุ่มอื่นเข้าด้วย <b>รหัสเข้าร่วม</b> (ชนิด "รหัส") หรือเข้าได้เลยไม่ต้องใช้รหัส (ชนิด "เปิดทั่วไป") · ปุ่ม "เปิด/ปิดรอบนี้" มีผลเฉพาะรอบที่เลือกด้านบน</p>
+      <div class="bar"><input id="gkey" placeholder="รหัสกลุ่ม (อังกฤษ เช่น staff)" style="width:190px" maxlength="20"><input id="gname" placeholder="ชื่อกลุ่ม" maxlength="60" style="flex:1;min-width:200px"><input id="gicon" placeholder="ไอคอน" style="width:70px" maxlength="4">
+      <select id="gkind"><option value="roster" hidden>ใช้รหัสนักเรียน</option><option value="code">ใช้รหัสเข้าร่วม</option><option value="open">เปิดทั่วไป (ไม่ใช้รหัส)</option></select>
+      <label><input type="checkbox" id="gact" checked> เปิดใช้งาน</label><button id="gsave">บันทึก</button><button class="sec" id="gclr">ล้างฟอร์ม</button></div><div class="err" id="ge"></div></div>
+    <div class="card wide" id="gl"></div>
+  </section>
+
+  <section id="t-codes" class="hide">
+    <div class="card"><h2>สร้างรหัสเข้าร่วมของกลุ่มย่อย</h2>
+      <p class="mu">1 บรรทัด = 1 รหัส รูปแบบ <b>ชื่อกลุ่มย่อย,จำนวนเป้าหมาย</b> เช่น <code>กลุ่มสาระภาษาไทย,12</code> · ระบบสุ่มรหัส 5 ตัวให้ · ถ้าใส่เป้าหมาย รหัสจะรับได้ไม่เกินจำนวนนั้นต่อรอบ (0 = ไม่จำกัด)</p>
+      <div class="bar"><select id="cgk"></select></div>
+      <textarea id="cbulk" rows="5" style="width:100%" placeholder="กลุ่มสาระภาษาไทย,12&#10;กลุ่มสาระวิทยาศาสตร์,15&#10;ผู้บริหาร,4&#10;กรรมการสถานศึกษา,9"></textarea>
+      <div class="bar" style="margin-top:8px"><button id="cadd">สร้างรหัส</button><span class="err" id="cerr"></span></div></div>
+    <div class="card"><div class="bar"><select id="cf"></select><span class="mu">ความคืบหน้าอิงรอบที่เลือกด้านบน</span></div><div class="wide" id="cl2"></div></div>
+  </section>
+
   <section id="t-plan" class="hide">
     <div class="card"><h2>เพิ่ม / แก้ไขแผนการเรียน</h2>
       <div class="bar"><input type="hidden" id="pid"><input id="pname" placeholder="ชื่อแผนการเรียน" maxlength="60">
-      <label><input type="checkbox" id="pact" checked> เปิดใช้งาน</label><button id="psave">บันทึก</button><button class="sec" id="pclr">ล้างฟอร์ม</button></div>
+      <select id="plevel"><option value="">ไม่ระบุระดับ</option><option value="low">ม.ต้น</option><option value="high">ม.ปลาย</option></select><label><input type="checkbox" id="pact" checked> เปิดใช้งาน</label><button id="psave">บันทึก</button><button class="sec" id="pclr">ล้างฟอร์ม</button></div>
       <div class="err" id="pe"></div></div>
     <div class="card wide" id="pl"></div>
   </section>
 
   <section id="t-q" class="hide">
-    <div class="card"><h2>เพิ่ม / แก้ไขคำถาม</h2>
-      <div class="bar"><input type="hidden" id="qid">
-        <select id="qplan"></select>
-        <select id="qcat"></select>
-        <select id="qrole"><option value="both">นักเรียน+ผู้ปกครอง</option><option value="student">เฉพาะนักเรียน</option><option value="parent">เฉพาะผู้ปกครอง</option></select>
-        <input id="qsort" type="number" placeholder="ลำดับ" style="width:80px"></div>
-      <div class="bar"><input id="qtext" placeholder="ข้อความคำถาม" maxlength="300" style="flex:1;min-width:240px">
-        <label><input type="checkbox" id="qact" checked> เปิดใช้งาน</label><button id="qsave">บันทึก</button><button class="sec" id="qclr">ล้างฟอร์ม</button></div>
-      <div class="err" id="qe"></div>
-      <p class="mu">แผน "ทุกแผน" = คำถามกลางที่ปรากฏในทุกแผนการเรียน · อย่าลบคำถามที่มีคนตอบแล้ว ให้ปิดใช้งานแทน เพื่อไม่ให้ผลสรุปเก่าหาย</p></div>
+    <div class="card"><h2>นำเข้าชุดคำถามประเมินหลักสูตร</h2>
+      <p class="mu">นำเข้าแบบประเมินหลักสูตร (ฉบับนักเรียน / ผู้ปกครอง / ครู-ผู้บริหาร-กรรมการ) ที่เตรียมไว้ในระบบ ข้ามชั้น ม.1–6 อัตโนมัติ · นำเข้าซ้ำได้ ข้อความที่แก้ไว้จะถูกเขียนทับเฉพาะข้อที่มาจากชุดนี้ (รหัสข้อ 1001 ขึ้นไป)</p>
+      <div class="bar"><label><input type="checkbox" id="seeddeact" checked> ปิดคำถามเดิม (ตัวอย่างรุ่นแรก) ที่มีรหัสน้อยกว่า 1000</label><button id="seedgo">⬇️ นำเข้าชุดคำถาม</button></div><div id="seedmsg" class="mu"></div></div>
+    <div class="card"><h2>เพิ่ม / แก้ไขคำถาม <span class="mu" id="qmode"></span></h2>
+      <input type="hidden" id="qid">
+      <div class="bar"><input id="qtext" placeholder="ข้อความคำถาม" maxlength="400" style="flex:1;min-width:260px">
+        <select id="qtype"><option value="scale">ระดับ 1–5</option><option value="single">เลือกข้อเดียว</option><option value="multi">เลือกได้หลายข้อ</option><option value="text">เขียนตอบ</option><option value="plan">เลือกแผนการเรียน</option></select></div>
+      <div id="qoptw" class="hide"><textarea id="qopts" rows="4" style="width:100%" placeholder="พิมพ์ 1 บรรทัดต่อ 1 ตัวเลือก&#10;ขึ้นต้นบรรทัดด้วย * = ตัวเลือก &quot;อื่น ๆ ระบุ&quot; (มีช่องพิมพ์)"></textarea></div>
+      <div class="bar"><select id="qcat"></select><select id="qplan"></select>
+        <input id="qsort" type="number" placeholder="ลำดับ" style="width:80px">
+        <select id="qfield"><option value="">ไม่ใช่ข้อเพศ</option><option value="gender">ข้อนี้คือ "เพศ" (ใช้แยกสรุปผล)</option></select>
+        <label><input type="checkbox" id="qreq" checked> ต้องตอบ</label><label><input type="checkbox" id="qact" checked> เปิดใช้งาน</label></div>
+      <div class="bar"><b>ผู้ตอบ:</b><span id="qgrp"></span><span class="mu">(ไม่เลือกเลย = ทุกกลุ่ม)</span></div>
+      <div class="bar"><b>ชั้น:</b><span id="qgr"></span><span class="mu">(ไม่เลือกเลย = ทุกชั้น · ใช้กับกลุ่มที่ระบุชั้นได้ คือนักเรียน/ผู้ปกครอง)</span></div>
+      <div class="bar" id="qnaw"><b>มีตัวเลือก "ไม่ทราบ/ไม่เกี่ยวข้อง" สำหรับ:</b><span id="qna"></span></div>
+      <div class="bar"><b>แสดงเมื่อ:</b><select id="qsq" style="max-width:340px"></select><textarea id="qsa" rows="2" placeholder="คำตอบที่ทำให้ข้อนี้ขึ้น (1 บรรทัดต่อ 1 คำตอบ)" style="flex:1;min-width:220px"></textarea></div>
+      <div class="bar"><button id="qsave">บันทึก</button><button class="sec" id="qclr">ล้างฟอร์ม</button><span class="err" id="qe"></span></div>
+      <p class="mu">อย่าลบคำถามที่มีคนตอบแล้ว ให้ปิดใช้งานแทน เพื่อไม่ให้ผลสรุปเก่าหาย · แผน "ทุกแผน" = คำถามกลาง</p></div>
     <div class="card"><h2>ด้านของคำถาม (หมวด)</h2>
-      <div class="bar"><input type="hidden" id="cid"><input id="cname" placeholder="ชื่อด้าน เช่น ครูผู้สอน" maxlength="60"><input id="csort" type="number" placeholder="ลำดับ" style="width:80px"><button id="csave">บันทึก</button><button class="sec" id="cclr">ล้างฟอร์ม</button></div>
+      <div class="bar"><input type="hidden" id="cid"><select id="cparent"></select><input id="cname" placeholder="ชื่อด้าน/หมวดย่อย" maxlength="80"><input id="csort" type="number" placeholder="ลำดับ" style="width:80px"><button id="csave">บันทึก</button><button class="sec" id="cclr">ล้างฟอร์ม</button></div>
       <div class="err" id="ce"></div><div class="wide" id="catl"></div></div>
-    <div class="card"><div class="bar"><select id="qf"></select></div><div class="wide" id="ql"></div></div>
+    <div class="card"><div class="bar"><select id="qf"></select><select id="qfg"></select><select id="qft"><option value="">ทุกชนิด</option><option value="scale">ระดับ 1–5</option><option value="single">เลือกข้อเดียว</option><option value="multi">เลือกหลายข้อ</option><option value="text">เขียนตอบ</option><option value="plan">แผนการเรียน</option></select></div><div class="wide" id="ql"></div></div>
   </section>
 
   <section id="t-stu" class="hide">
@@ -173,7 +201,9 @@ body{padding:0}
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ROLE = {student:"นักเรียน", parent:"ผู้ปกครอง", both:"ทั้งสอง"};
+let GROUPS = [];
+const gname = k => (GROUPS.find(g => g.gkey === k) || {}).name || k || "—";
+const QT = {scale:"ระดับ 1–5", single:"เลือก 1", multi:"เลือกหลายข้อ", text:"เขียนตอบ", plan:"แผนการเรียน"};
 const COL = ["#dc2626","#f97316","#eab308","#84cc16","#16a34a"];
 const lvl = a => a == null ? "-" : a >= 4.5 ? "มากที่สุด" : a >= 3.5 ? "มาก" : a >= 2.5 ? "ปานกลาง" : a >= 1.5 ? "น้อย" : "น้อยที่สุด";
 const f2 = a => a == null ? "-" : a.toFixed(2);
@@ -193,7 +223,7 @@ function logout() { sessionStorage.removeItem("ak"); KEY = ""; $("#app").classLi
 async function enter() {
   try { await api("ping"); } catch { return; }
   $("#login").classList.add("hide"); $("#app").classList.remove("hide");
-  await loadPlans(); await loadCats(); await loadRounds(); loadSum();
+  await loadPlans(); await loadCats(); await loadRounds(); await loadGroups(); loadSum();
 }
 $("#lg").onclick = async () => {
   KEY = $("#pw").value; sessionStorage.setItem("ak", KEY);
@@ -212,6 +242,7 @@ $("#tabs").onclick = e => {
 };
 
 /* ---------- แผนการเรียน ---------- */
+const LVL = {low: "ม.ต้น", high: "ม.ปลาย", "": "—"};
 async function loadPlans() {
   PLANS = (await api("plans")).plans;
   const opt = (first) => `<option value="">${first}</option>` + PLANS.map(p => `<option value="${p.id}">${esc(p.name)}${p.active ? "" : " (ปิด)"}</option>`).join("");
@@ -219,83 +250,214 @@ async function loadPlans() {
   $("#fp").innerHTML = opt("ทุกแผนการเรียน"); $("#qf").innerHTML = opt("ทุกแผน (แสดงทั้งหมด)");
   $("#qplan").innerHTML = opt("ทุกแผน (คำถามกลาง)"); $("#s-pl").innerHTML = opt("— ไม่ระบุแผน —");
   $("#fp").value = keep[0]; $("#qf").value = keep[1];
-  $("#pl").innerHTML = `<table><tr><th>ชื่อแผน</th><th>สถานะ</th><th></th></tr>` + PLANS.map(p =>
-    `<tr><td>${esc(p.name)}</td><td>${p.active ? "✅ เปิด" : "⛔ ปิด"}</td><td><button class="sm sec" onclick="editPlan(${p.id})">แก้ไข</button></td></tr>`).join("") + `</table>`;
+  $("#pl").innerHTML = `<table><tr><th>ชื่อแผน</th><th>ระดับ</th><th>สถานะ</th><th></th></tr>` + PLANS.map(p =>
+    `<tr><td>${esc(p.name)}</td><td>${LVL[p.level || ""]}</td><td>${p.active ? "✅ เปิด" : "⛔ ปิด"}</td><td><button class="sm sec" onclick="editPlan(${p.id})">แก้ไข</button></td></tr>`).join("") + `</table>`;
 }
-window.editPlan = id => { const p = PLANS.find(x => x.id === id); $("#pid").value = p.id; $("#pname").value = p.name; $("#pact").checked = !!p.active; scrollTo(0, 0); };
-$("#pclr").onclick = () => { $("#pid").value = ""; $("#pname").value = ""; $("#pact").checked = true; };
+window.editPlan = id => { const p = PLANS.find(x => x.id === id); $("#pid").value = p.id; $("#pname").value = p.name; $("#plevel").value = p.level || ""; $("#pact").checked = !!p.active; scrollTo(0, 0); };
+$("#pclr").onclick = () => { $("#pid").value = ""; $("#pname").value = ""; $("#plevel").value = ""; $("#pact").checked = true; };
 $("#psave").onclick = async () => {
-  try { await post({action: "plan_save", id: $("#pid").value, name: $("#pname").value, active: $("#pact").checked}); $("#pe").textContent = ""; $("#pclr").click(); loadPlans(); }
+  try { await post({action: "plan_save", id: $("#pid").value, name: $("#pname").value, level: $("#plevel").value, active: $("#pact").checked}); $("#pe").textContent = ""; $("#pclr").click(); loadPlans(); }
   catch (e) { $("#pe").textContent = e.message; }
+};
+if (!$("#pe")) { /* guard */ }
+
+/* ---------- กลุ่มผู้ตอบ ---------- */
+const KIND = {roster: "ใช้รหัสนักเรียน", code: "ใช้รหัสเข้าร่วม", open: "เปิดทั่วไป"};
+async function loadGroups() {
+  GROUPS = (await api("groups", {round: $("#rid").value})).groups;
+  const keep = [$("#fr").value, $("#qfg").value, $("#cgk").value, $("#cf").value];
+  const go = (first) => `<option value="">${first}</option>` + GROUPS.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
+  $("#fr").innerHTML = go("ทุกกลุ่มผู้ตอบ"); $("#qfg").innerHTML = go("ทุกกลุ่มผู้ตอบ");
+  const cg = GROUPS.filter(g => g.kind !== "roster");
+  $("#cgk").innerHTML = cg.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
+  $("#cf").innerHTML = `<option value="">ทุกกลุ่ม</option>` + cg.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
+  $("#fr").value = keep[0]; $("#qfg").value = keep[1]; if (keep[2]) $("#cgk").value = keep[2]; $("#cf").value = keep[3];
+  const cb = (box, name) => GROUPS.map(g => `<label style="margin-right:10px"><input type="checkbox" name="${name}" value="${esc(g.gkey)}"> ${esc(g.icon || "")} ${esc(g.name)}</label>`).join("");
+  const sel = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+  const sg = sel("qg"), sn = sel("qn");
+  $("#qgrp").innerHTML = cb("#qgrp", "qg"); $("#qna").innerHTML = cb("#qna", "qn");
+  sg.forEach(v => { const e = document.querySelector(`input[name=qg][value="${v}"]`); if (e) e.checked = true; });
+  sn.forEach(v => { const e = document.querySelector(`input[name=qn][value="${v}"]`); if (e) e.checked = true; });
+  $("#gl").innerHTML = `<table><tr><th>กลุ่ม</th><th>วิธียืนยันตัวตน</th><th>ตอบแล้ว (รอบที่เลือก)</th><th>สถานะระบบ</th><th>รอบนี้</th><th></th></tr>` + GROUPS.map(g =>
+    `<tr><td>${esc(g.icon || "")} <b>${esc(g.name)}</b> <span class="mu">(${esc(g.gkey)})</span></td><td>${KIND[g.kind] || g.kind}</td><td>${g.count}</td><td>${g.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
+    <td>${g.open ? "🟢 เปิดรับ" : "🔒 ปิดรับ"} <button class="sm sec" onclick="togGroup('${esc(g.gkey)}',${g.open ? 0 : 1})">${g.open ? "ปิดรอบนี้" : "เปิดรอบนี้"}</button></td>
+    <td><button class="sm sec" onclick="editGroup('${esc(g.gkey)}')">แก้ไข</button></td></tr>`).join("") + `</table>`;
+}
+window.togGroup = async (gkey, open) => { await post({action: "round_group_set", round_id: $("#rid").value, gkey, open}); loadGroups(); };
+window.editGroup = k => { const g = GROUPS.find(x => x.gkey === k); $("#gkey").value = g.gkey; $("#gkey").readOnly = true; $("#gname").value = g.name; $("#gicon").value = g.icon || ""; $("#gkind").value = g.kind; $("#gkind").disabled = g.kind === "roster"; $("#gact").checked = !!g.active; scrollTo(0, 0); };
+$("#gclr").onclick = () => { $("#gkey").value = ""; $("#gkey").readOnly = false; $("#gname").value = ""; $("#gicon").value = ""; $("#gkind").value = "code"; $("#gkind").disabled = false; $("#gact").checked = true; };
+$("#gsave").onclick = async () => {
+  try { await post({action: "group_save", gkey: $("#gkey").value, name: $("#gname").value, icon: $("#gicon").value, kind: $("#gkind").value, active: $("#gact").checked});
+    $("#ge").textContent = ""; $("#gclr").click(); loadGroups(); } catch (e) { $("#ge").textContent = e.message; }
+};
+
+/* ---------- รหัสเข้าร่วม ---------- */
+let CODES = [];
+const link = c => location.origin + "/?code=" + c;
+async function loadCodes() {
+  if (!GROUPS.length) await loadGroups();
+  CODES = (await api("codes", {round: $("#rid").value})).codes;
+  const f = $("#cf").value, L = CODES.filter(c => !f || c.gkey === f);
+  const tot = L.reduce((a, c) => a + c.target, 0), used = L.reduce((a, c) => a + c.used, 0);
+  $("#cl2").innerHTML = (L.length ? `<p class="mu">ตอบแล้ว <b>${used}</b>${tot ? ` จากเป้าหมาย <b>${tot}</b> (${(used / tot * 100).toFixed(0)}%)` : ""}</p>` : "") +
+    (L.length ? `<table><tr><th>กลุ่มย่อย</th><th>กลุ่ม</th><th>รหัส</th><th>ความคืบหน้า</th><th>สถานะ</th><th></th></tr>` + L.map(c => {
+      const pc = c.target ? Math.min(100, c.used / c.target * 100) : 0, done = c.target && c.used >= c.target;
+      return `<tr><td>${esc(c.label)}</td><td>${esc(gname(c.gkey))}</td><td><b style="font-size:1.1rem;letter-spacing:2px">${esc(c.code)}</b></td>
+      <td>${c.used}${c.target ? " / " + c.target : ""} ${done ? "✅" : ""}${c.target ? `<div style="background:var(--bd);border-radius:6px;height:8px;min-width:100px"><div style="width:${pc}%;background:${done ? "var(--ok)" : "var(--pr)"};height:100%;border-radius:6px"></div></div>` : ""}</td>
+      <td>${c.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
+      <td><button class="sm" onclick="cpCode(${c.id})">คัดลอกลิงก์</button> <button class="sm sec" onclick="editCode(${c.id})">แก้ไข</button>
+      <button class="sm sec" onclick="togCode(${c.id})">${c.active ? "ปิด" : "เปิด"}</button> <button class="sm sec" onclick="regenCode(${c.id})">รหัสใหม่</button>
+      <button class="sm del" onclick="delCode(${c.id})">ลบ</button></td></tr>`; }).join("") + `</table>` : `<p class="mu">ยังไม่มีรหัสเข้าร่วม — สร้างด้านบน</p>`);
+}
+$("#cf").onchange = loadCodes;
+const codeBody = (c, o = {}) => ({action: "code_save", id: c.id, gkey: c.gkey, label: c.label, target: c.target, max_uses: c.max_uses, active: !!c.active, ...o});
+window.cpCode = async id => { const c = CODES.find(x => x.id === id), u = link(c.code); try { await navigator.clipboard.writeText(u); alert("คัดลอกแล้ว\n" + u); } catch { prompt("คัดลอกลิงก์นี้", u); } };
+window.editCode = async id => { const c = CODES.find(x => x.id === id), l = prompt("ชื่อกลุ่มย่อย", c.label); if (l == null) return; const t = prompt("จำนวนเป้าหมาย (0 = ไม่จำกัด)", c.target); if (t == null) return;
+  try { await post(codeBody(c, {label: l, target: t, max_uses: t})); loadCodes(); } catch (e) { alert(e.message); } };
+window.togCode = async id => { const c = CODES.find(x => x.id === id); await post(codeBody(c, {active: !c.active})); loadCodes(); };
+window.regenCode = async id => { if (confirm("สร้างรหัสใหม่? รหัสเดิมจะใช้ไม่ได้ทันที")) { await post({action: "code_regen", id}); loadCodes(); } };
+window.delCode = async id => { if (confirm("ลบรหัสนี้? (ถ้ามีคนใช้แล้วจะถูกปิดแทนการลบ)")) { await post({action: "code_delete", id}); loadCodes(); } };
+$("#cadd").onclick = async () => {
+  try { const j = await post({action: "code_bulk", gkey: $("#cgk").value, lines: $("#cbulk").value}); $("#cerr").textContent = ""; $("#cbulk").value = ""; $("#cf").value = ""; await loadCodes(); alert("สร้างรหัส " + j.created + " รายการ"); }
+  catch (e) { $("#cerr").textContent = e.message; }
 };
 
 /* ---------- คำถาม ---------- */
+const catOpts = (first) => `<option value="">${first}</option>` + CATS.filter(c => !c.parent_id).map(c =>
+  `<option value="${c.id}">${esc(c.name)}</option>` + CATS.filter(x => x.parent_id === c.id).map(x => `<option value="${x.id}">&nbsp;&nbsp;↳ ${esc(x.name)}</option>`).join("")).join("");
+const catName = id => { const c = CATS.find(x => x.id === id); if (!c) return "—"; const p = CATS.find(x => x.id === c.parent_id); return (p ? p.name + " › " : "") + c.name; };
+const GR = [1, 2, 3, 4, 5, 6];
+$("#qgr").innerHTML = GR.map(g => `<label style="margin-right:10px"><input type="checkbox" name="qgd" value="${g}"> ม.${g}</label>`).join("");
+const sel = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+const trunc = (t, n) => String(t).length > n ? String(t).slice(0, n) + "…" : t;
+function qTypeUI() { const t = $("#qtype").value; $("#qoptw").classList.toggle("hide", !(t === "single" || t === "multi")); $("#qnaw").classList.toggle("hide", t !== "scale"); }
+$("#qtype").onchange = qTypeUI;
 async function loadQ() {
+  if (!GROUPS.length) await loadGroups();
   QS = (await api("questions")).questions;
-  const f = $("#qf").value, pn = id => id ? (PLANS.find(p => p.id === id) || {}).name : "ทุกแผน";
-  const rows = QS.filter(q => !f || q.plan_id === null || String(q.plan_id) === f);
-  $("#ql").innerHTML = `<table><tr><th>แผน</th><th>ผู้ตอบ</th><th>ด้าน</th><th>คำถาม</th><th>ลำดับ</th><th>สถานะ</th><th></th></tr>` + rows.map(q =>
-    `<tr><td>${esc(pn(q.plan_id))}</td><td><span class="tag">${ROLE[q.role]}</span></td><td>${esc((CATS.find(x => x.id === q.category_id) || {}).name || "—")}</td><td>${esc(q.text)}</td><td>${q.sort}</td><td>${q.active ? "✅" : "⛔"}</td>
-    <td><button class="sm sec" onclick="editQ(${q.id})">แก้ไข</button></td></tr>`).join("") + `</table>`;
+  $("#qcat").innerHTML = catOpts("— ไม่ระบุด้าน —");
+  const keepSq = $("#qsq").value;
+  $("#qsq").innerHTML = `<option value="">— แสดงเสมอ —</option>` + QS.filter(q => q.qtype === "single" || q.qtype === "multi").map(q => `<option value="${q.id}">#${q.id} ${esc(trunc(q.text, 50))}</option>`).join("");
+  $("#qsq").value = keepSq;
+  qTypeUI();
+  const f = $("#qf").value, fg = $("#qfg").value, ft = $("#qft").value, pn = id => id ? (PLANS.find(p => p.id === id) || {}).name : "ทุกแผน";
+  const rows = QS.filter(q => (!f || q.plan_id === null || String(q.plan_id) === f) && (!fg || !q.for_groups.length || q.for_groups.includes(fg)) && (!ft || q.qtype === ft));
+  $("#ql").innerHTML = `<p class="mu">แสดง ${rows.length} จาก ${QS.length} ข้อ</p><table><tr><th>#</th><th>ด้าน</th><th>ชนิด</th><th>ผู้ตอบ</th><th>ชั้น</th><th>คำถาม</th><th>ลำดับ</th><th></th></tr>` + rows.map(q =>
+    `<tr style="${q.active ? "" : "opacity:.5"}"><td>${q.id}</td><td>${esc(catName(q.category_id))}${q.plan_id ? `<br><span class="tag">${esc(pn(q.plan_id))}</span>` : ""}</td><td><span class="tag">${QT[q.qtype]}</span>${q.required ? "" : '<br><span class="mu">ไม่บังคับ</span>'}</td>
+    <td>${q.for_groups.length ? q.for_groups.map(g => esc(gname(g))).join(", ") : "ทุกกลุ่ม"}</td><td>${q.grades.length ? q.grades.map(g => "ม." + g).join(" ") : "ทุกชั้น"}</td>
+    <td>${esc(q.text)}${q.show_if ? `<div class="mu">↳ แสดงเมื่อข้อ #${q.show_if.q} = ${esc((q.show_if.in || []).join(" / "))}</div>` : ""}${q.options && q.options.length ? `<div class="mu">${esc(q.options.join(" · "))}</div>` : ""}</td>
+    <td>${q.sort}</td><td style="white-space:nowrap"><button class="sm sec" onclick="editQ(${q.id})">แก้ไข</button> <button class="sm sec" onclick="togQ(${q.id})">${q.active ? "ปิด" : "เปิด"}</button></td></tr>`).join("") + `</table>`;
 }
-$("#qf").onchange = loadQ;
+$("#qf").onchange = loadQ; $("#qfg").onchange = loadQ; $("#qft").onchange = loadQ;
+const qBody = (q, o = {}) => ({action: "question_save", id: q.id, text: q.text, qtype: q.qtype, options: q.options || [], plan_id: q.plan_id || "", category_id: q.category_id || "", sort: q.sort,
+  active: !!q.active, required: !!q.required, for_groups: q.for_groups, na_groups: q.na_groups, grades: q.grades, show_if: q.show_if, field: q.field || "", ...o});
+window.togQ = async id => { const q = QS.find(x => x.id === id); await post(qBody(q, {active: !q.active})); loadQ(); };
 window.editQ = id => { const q = QS.find(x => x.id === id);
-  $("#qid").value = q.id; $("#qplan").value = q.plan_id ?? ""; $("#qcat").value = q.category_id ?? ""; $("#qrole").value = q.role; $("#qsort").value = q.sort; $("#qtext").value = q.text; $("#qact").checked = !!q.active; scrollTo(0, 0); };
-$("#qclr").onclick = () => { $("#qid").value = ""; $("#qtext").value = ""; $("#qsort").value = ""; $("#qact").checked = true; };
+  $("#qid").value = q.id; $("#qmode").textContent = "(กำลังแก้ข้อ #" + q.id + ")"; $("#qtext").value = q.text; $("#qtype").value = q.qtype; $("#qopts").value = (q.options || []).join("\n");
+  $("#qplan").value = q.plan_id ?? ""; $("#qcat").value = q.category_id ?? ""; $("#qsort").value = q.sort; $("#qfield").value = q.field || "";
+  $("#qreq").checked = !!q.required; $("#qact").checked = !!q.active;
+  document.querySelectorAll("input[name=qg]").forEach(e => e.checked = q.for_groups.includes(e.value));
+  document.querySelectorAll("input[name=qn]").forEach(e => e.checked = q.na_groups.includes(e.value));
+  document.querySelectorAll("input[name=qgd]").forEach(e => e.checked = q.grades.includes(e.value));
+  $("#qsq").value = q.show_if ? q.show_if.q : ""; $("#qsa").value = q.show_if ? (q.show_if.in || []).join("\n") : "";
+  qTypeUI(); scrollTo(0, 0); };
+$("#qclr").onclick = () => { $("#qid").value = ""; $("#qmode").textContent = ""; ["#qtext", "#qopts", "#qsort", "#qsa"].forEach(x => $(x).value = ""); $("#qtype").value = "scale"; $("#qsq").value = ""; $("#qfield").value = "";
+  $("#qreq").checked = true; $("#qact").checked = true; document.querySelectorAll("input[name=qg],input[name=qn],input[name=qgd]").forEach(e => e.checked = false); qTypeUI(); };
 $("#qsave").onclick = async () => {
-  try { await post({action: "question_save", id: $("#qid").value, plan_id: $("#qplan").value, category_id: $("#qcat").value, role: $("#qrole").value, sort: $("#qsort").value, text: $("#qtext").value, active: $("#qact").checked});
-    $("#qe").textContent = ""; $("#qclr").click(); loadQ(); } catch (e) { $("#qe").textContent = e.message; }
+  try {
+    await post({action: "question_save", id: $("#qid").value, text: $("#qtext").value, qtype: $("#qtype").value, options: $("#qopts").value, plan_id: $("#qplan").value, category_id: $("#qcat").value,
+      sort: $("#qsort").value, active: $("#qact").checked, required: $("#qreq").checked, for_groups: sel("qg"), na_groups: $("#qtype").value === "scale" ? sel("qn") : [], grades: sel("qgd"),
+      field: $("#qfield").value, show_if: $("#qsq").value ? {q: $("#qsq").value, in: $("#qsa").value} : null});
+    $("#qe").textContent = ""; $("#qclr").click(); loadQ();
+  } catch (e) { $("#qe").textContent = e.message; }
+};
+$("#seedgo").onclick = async () => {
+  const m = $("#seedmsg"); $("#seedgo").disabled = true; m.textContent = "กำลังอ่านไฟล์...";
+  try {
+    const d = await (await fetch("/seed-questions.json", {cache: "no-store"})).json(); let done = 0;
+    for (let i = 0; i < d.questions.length; i += 30) {
+      await post({action: "seed_import", categories: i === 0 ? d.categories : [], questions: d.questions.slice(i, i + 30), deactivate_old: i === 0 && $("#seeddeact").checked});
+      done = Math.min(i + 30, d.questions.length); m.textContent = `นำเข้าแล้ว ${done}/${d.questions.length} ข้อ`;
+    }
+    m.innerHTML = `<span style="color:var(--ok)">✅ นำเข้าสำเร็จ ${d.questions.length} ข้อ ${d.categories.length} ด้าน</span> — ตรวจรายการด้านล่าง`;
+    await loadCats(); loadQ();
+  } catch (e) { m.innerHTML = `<span class="err">นำเข้าไม่สำเร็จ: ${esc(e.message)}</span>`; }
+  $("#seedgo").disabled = false;
 };
 
 /* ---------- สรุปผล ---------- */
 $("#fgo").onclick = loadSum;
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + "%" : "-";
 async function loadSum() {
-  const d = await api("summary", {round: $("#rid").value, plan: $("#fp").value, role: $("#fr").value, class: $("#fc").value});
-  $("#cards").innerHTML = [
-    ["ผู้ตอบทั้งหมด", d.total], ["นักเรียน", d.byRole.student || 0], ["ผู้ปกครอง", d.byRole.parent || 0],
-    ["คะแนนเฉลี่ยรวม", f2(d.overall)], ["ระดับความพึงพอใจ", lvl(d.overall)],
-  ].map(([k, v]) => `<div class="stat"><span class="mu">${k}</span><b>${esc(v)}</b></div>`).join("");
-  $("#bp").innerHTML = d.byPlan.length ? `<table><tr><th>แผนการเรียน</th><th>จำนวน</th><th>เฉลี่ย</th><th>ระดับ</th></tr>` +
-    d.byPlan.map(p => `<tr><td>${esc(p.name)}</td><td>${p.count}</td><td>${f2(p.avg)}</td><td>${lvl(p.avg)}</td></tr>`).join("") + `</table>` : `<p class="mu">ยังไม่มีข้อมูล</p>`;
-  $("#bq").innerHTML = d.questions.length ? `<table><tr><th>คำถาม</th><th>ผู้ตอบ</th><th>แผน</th><th>n</th><th>เฉลี่ย</th><th>ระดับ</th><th>การกระจาย</th></tr>` +
-    d.questions.map(q => `<tr><td>${esc(q.text)}</td><td>${ROLE[q.role]}</td><td>${esc(q.plan || "ทุกแผน")}</td><td>${q.n}</td><td><b>${f2(q.avg)}</b></td><td>${lvl(q.avg)}</td>
-    <td><div class="dist">${q.dist.map((n, i) => `<div title="${i + 1}: ${n}" style="width:${n / q.n * 100}%;background:${COL[i]}"></div>`).join("")}</div></td></tr>`).join("") + `</table>` : `<p class="mu">ยังไม่มีข้อมูล</p>`;
+  if (!GROUPS.length) await loadGroups();
+  const ck = $("#fk").value;
+  const cd = (await api("codes", {round: $("#rid").value})).codes;
+  $("#fk").innerHTML = `<option value="">ทุกรหัสกลุ่มย่อย</option>` + cd.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join(""); $("#fk").value = ck;
+  const d = await api("summary", {round: $("#rid").value, plan: $("#fp").value, group: $("#fr").value, grade: $("#fg").value, code: $("#fk").value, class: $("#fc").value});
+  $("#cards").innerHTML = [["ผู้ตอบทั้งหมด", d.total],
+    ...GROUPS.filter(g => d.byGroup[g.gkey]).map(g => [g.name, d.byGroup[g.gkey]]),
+    ["คะแนนเฉลี่ยรวม (ข้อระดับ)", f2(d.overall)], ["ระดับความพึงพอใจ", lvl(d.overall)]].map(([k, v]) => `<div class="stat"><span class="mu">${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
   const meter = v => `<div style="background:var(--bd);border-radius:6px;height:14px;min-width:120px"><div style="width:${(v || 0) / 5 * 100}%;background:var(--pr);height:100%;border-radius:6px"></div></div>`;
   const tbl = (head, rows) => rows.length ? `<table><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.join("")}</table>` : `<p class="mu">ยังไม่มีข้อมูล</p>`;
-  $("#bc").innerHTML = tbl(["ด้าน", "เฉลี่ย", "ระดับ", ""], d.byCat.map(x => `<tr><td>${esc(x.name)}</td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`));
-  $("#bk").innerHTML = tbl(["ห้อง", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], d.byClass.map(x => `<tr><td>${esc(x.name)}</td><td>${x.count}</td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`));
+  const avgRows = (arr, key = "name") => arr.map(x => `<tr><td>${esc(x[key])}</td><td>${x.count}</td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`);
+  $("#bp").innerHTML = tbl(["แผนการเรียน", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], avgRows(d.byPlan));
+  $("#bc").innerHTML = tbl(["ด้าน", "เฉลี่ย", "ระดับ", ""], d.byCat.flatMap(x => [`<tr><td><b>${esc(x.name)}</b></td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`,
+    ...x.subs.map(s => `<tr><td style="padding-left:24px">↳ ${esc(s.name)}</td><td>${f2(s.avg)}</td><td>${lvl(s.avg)}</td><td>${meter(s.avg)}</td></tr>`)]));
+  const gr = GROUPS.filter(g => d.byGroup[g.gkey]).map(g => `<tr><td>${esc(g.name)}</td><td>${d.byGroup[g.gkey]}</td></tr>`);
+  $("#bg").innerHTML = tbl(["กลุ่มผู้ตอบ", "จำนวน"], gr) + `<br>` + tbl(["เพศ", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], avgRows(d.byGender));
+  const bcm = Object.fromEntries(d.byCode.map(c => [c.label, c]));
+  const cds = cd.filter(c => c.used || c.target);
+  $("#bcode").innerHTML = tbl(["กลุ่มย่อย", "กลุ่ม", "ตอบแล้ว / เป้าหมาย", "%", "เฉลี่ย", "ระดับ"], cds.map(c => { const b = bcm[c.label];
+    return `<tr><td>${esc(c.label)}</td><td>${esc(gname(c.gkey))}</td><td>${c.used}${c.target ? " / " + c.target : ""} ${c.target && c.used >= c.target ? "✅" : ""}</td><td>${c.target ? pct(c.used, c.target) : "-"}</td><td>${b ? f2(b.avg) : "-"}</td><td>${b ? lvl(b.avg) : "-"}</td></tr>`; }));
+  $("#bk").innerHTML = tbl(["ห้อง", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], avgRows(d.byClass));
   $("#tr").innerHTML = tbl(["รอบ", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], d.trend.map(x => `<tr><td>${esc(x.round)}</td><td>${x.count}</td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`));
   const fcv = $("#fc").value; $("#fc").innerHTML = '<option value="">ทุกห้อง</option>' + d.classes.map(c => `<option>${esc(c)}</option>`).join(""); $("#fc").value = fcv;
-  $("#phead").innerHTML = `<h1>รายงานผลการประเมินความพึงพอใจในการเรียน</h1><p><b>${esc(d.round)}</b> · ${esc($("#fp").selectedOptions[0].text)} · ${esc($("#fr").selectedOptions[0].text)} · ${esc($("#fc").selectedOptions[0].text)}</p>
+  $("#phead").innerHTML = `<h1>รายงานผลการประเมิน</h1><p><b>${esc(d.round)}</b> · ${esc($("#fp").selectedOptions[0].text)} · ${esc($("#fr").selectedOptions[0].text)} · ${esc($("#fg").selectedOptions[0].text)} · ${esc($("#fc").selectedOptions[0].text)}</p>
     <p class="mu">พิมพ์เมื่อ ${new Date().toLocaleDateString("th-TH", {dateStyle: "long"})} · เกณฑ์แปลผล: 4.51–5.00 มากที่สุด · 3.51–4.50 มาก · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 น้อยที่สุด</p>`;
-  const pc = (a, b) => b ? (a / b * 100).toFixed(1) + "%" : "-";
   $("#rt").innerHTML = d.rate && d.rate.length ? `<table><tr><th>แผนการเรียน</th><th>นักเรียนในรายชื่อ</th><th>นักเรียนตอบ</th><th>%</th><th>ผู้ปกครองตอบ</th><th>%</th></tr>` +
-    d.rate.map(x => `<tr><td>${esc(x.name)}</td><td>${x.roster}</td><td>${x.student}</td><td>${pc(x.student, x.roster)}</td><td>${x.parent}</td><td>${pc(x.parent, x.roster)}</td></tr>`).join("") + `</table>` :
+    d.rate.map(x => `<tr><td>${esc(x.name)}</td><td>${x.roster}</td><td>${x.student}</td><td>${pct(x.student, x.roster)}</td><td>${x.parent}</td><td>${pct(x.parent, x.roster)}</td></tr>`).join("") + `</table>` :
     `<p class="mu">ยังไม่มีรายชื่อนักเรียน — นำเข้าที่แท็บ "รายชื่อนักเรียน" เพื่อดูอัตราการตอบ</p>`;
   const mx = Math.max(1, ...d.daily.map(x => x.n));
   $("#dl").innerHTML = d.daily.map(x => `<div style="height:${x.n / mx * 100}%" title="${x.date}"><span>${x.n}</span></div>`).join("") || `<span class="mu">ยังไม่มีข้อมูล</span>`;
-  $("#cl").innerHTML = d.comments.map(c => `<div class="cm">${esc(c.text)}<div class="mu">${esc(c.student_id)} · ${ROLE[c.role]} · ${esc(c.plan)} · ${esc(c.at)}</div></div>`).join("") || `<p class="mu">ยังไม่มีข้อเสนอแนะ</p>`;
+  // ผลรายข้อ แยกตามชนิดคำถาม
+  const bars = (q) => { const mxc = Math.max(1, ...q.counts.map(c => c.count)); return q.counts.map(c => `<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><div style="flex:0 0 38%;font-size:.85rem">${esc(c.label)}</div>
+    <div style="flex:1;background:var(--bd);border-radius:6px;height:14px"><div style="width:${c.count / mxc * 100}%;background:var(--pr);height:100%;border-radius:6px"></div></div><div style="flex:0 0 90px;font-size:.8rem">${c.count} (${pct(c.count, q.resp)})</div></div>`).join(""); };
+  let lastCat = null;
+  $("#bq").innerHTML = d.questions.length ? d.questions.map(q => {
+    const hd = q.cat !== lastCat ? `<h3 style="margin:14px 0 4px;font-size:.95rem;color:var(--pr)">${esc(q.cat || "ไม่ระบุด้าน")}</h3>` : ""; lastCat = q.cat;
+    let body = "";
+    if (q.qtype === "scale") body = `<div class="bar" style="margin:4px 0"><b>${f2(q.avg)}</b> <span class="mu">${lvl(q.avg)} · n=${q.n}${q.na ? " · ไม่ทราบ " + q.na : ""}</span>
+      <div class="dist" style="flex:1">${q.dist.map((n, i) => `<div title="${i + 1}: ${n}" style="width:${q.n ? n / q.n * 100 : 0}%;background:${COL[i]}"></div>`).join("")}</div></div>`;
+    else if (q.qtype === "text") body = q.texts.length ? `<details><summary class="mu">ดูคำตอบ ${q.texts.length} รายการ</summary>${q.texts.map(t => `<div class="cm">${esc(t.t)}<div class="mu">${esc(gname(t.group))}${t.plan ? " · " + esc(t.plan) : ""}</div></div>`).join("")}</details>` : `<span class="mu">ไม่มีคำตอบ</span>`;
+    else body = bars(q);
+    return hd + `<div style="padding:8px 0;border-bottom:1px solid var(--bd)"><div>${esc(q.text)} <span class="tag">${QT[q.qtype]}</span> ${q.sub ? `<span class="mu">${esc(q.sub)}</span>` : ""}
+      <span class="mu">· ${q.for_groups.map(g => esc(gname(g))).join(", ") || "ทุกกลุ่ม"}</span></div>${body}</div>`; }).join("") : `<p class="mu">ยังไม่มีข้อมูล</p>`;
+  $("#cl").innerHTML = d.comments.map(c => `<div class="cm">${esc(c.text)}<div class="mu">${esc(c.student_id)} · ${esc(gname(c.role))} · ${esc(c.plan || "")} · ${esc(c.at)}</div></div>`).join("") || `<p class="mu">ยังไม่มีข้อเสนอแนะ</p>`;
 }
 
 /* ---------- ข้อมูลผู้ตอบ ---------- */
 let ROWS = [];
+const ansText = v => Array.isArray(v) ? v.join(" | ") : (v === 0 ? "ไม่ทราบ" : v);
 async function loadData() {
+  if (!GROUPS.length) await loadGroups();
   ROWS = (await api("responses", {round: $("#rid").value})).rows;
-  const avg = r => { const v = Object.values(JSON.parse(r.answers)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-  $("#dt").innerHTML = `<p class="mu">ทั้งหมด ${ROWS.length} รายการ (แสดง 200 ล่าสุด)</p><table><tr><th>วันที่</th><th>รหัส</th><th>ห้อง</th><th>แผน</th><th>ผู้ตอบ</th><th>เฉลี่ย</th><th></th></tr>` +
-    ROWS.slice(0, 200).map(r => `<tr><td>${esc(r.created_at)}</td><td>${esc(r.student_id)}</td><td>${esc(r.class)}</td><td>${esc(r.plan_name)}</td><td>${ROLE[r.role]}</td><td>${f2(avg(r))}</td>
-    <td><button class="sm del" onclick="delRow(${r.id})">ลบ</button></td></tr>`).join("") + `</table>`;
+  $("#dt").innerHTML = `<p class="mu">ทั้งหมด ${ROWS.length} รายการ (แสดง 200 ล่าสุด)</p><table><tr><th>วันที่</th><th>กลุ่ม</th><th>รหัส / กลุ่มย่อย</th><th>ชั้น/ห้อง</th><th>แผน</th><th>จำนวนข้อที่ตอบ</th><th></th></tr>` +
+    ROWS.slice(0, 200).map(r => { let n = 0; try { n = Object.keys(JSON.parse(r.answers)).length; } catch {}
+      return `<tr><td>${esc(r.created_at)}</td><td>${esc(gname(r.role))}</td><td>${esc(r.student_id || r.code_label || "—")}</td><td>${esc(r.class || (r.grade ? "ม." + r.grade : ""))}</td><td>${esc(r.plan_name || "")}</td><td>${n}</td>
+      <td><button class="sm del" onclick="delRow(${r.id})">ลบ</button></td></tr>`; }).join("") + `</table>`;
 }
-window.delRow = async id => { if (confirm("ลบรายการนี้? (นักเรียนจะตอบใหม่ได้)")) { await post({action: "response_delete", id}); loadData(); } };
+window.delRow = async id => { if (confirm("ลบรายการนี้? (ผู้ตอบจะตอบใหม่ได้)")) { await post({action: "response_delete", id}); loadData(); } };
 $("#rst").onclick = async () => { if (confirm("ลบข้อมูลผู้ตอบของรอบ \"" + $("#rid").selectedOptions[0].text + "\" ทั้งหมด? ย้อนกลับไม่ได้") && confirm("ยืนยันอีกครั้ง")) { await post({action: "reset_responses", round_id: $("#rid").value}); loadData(); } };
 $("#csv").onclick = async () => {
-  const qs = (await api("questions")).questions, qm = Object.fromEntries(qs.map(q => [q.id, q.text])), cm = Object.fromEntries(qs.map(q => [q.id, (CATS.find(x => x.id === q.category_id) || {}).name || ""])), RN = $("#rid").selectedOptions[0].text;
+  const qs = (await api("questions")).questions, qm = Object.fromEntries(qs.map(q => [q.id, q])), RN = $("#rid").selectedOptions[0].text, pn = Object.fromEntries(PLANS.map(p => [p.id, p.name]));
   const rows = (await api("responses", {round: $("#rid").value})).rows, c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const out = [["รอบ", "วันที่", "รหัสนักเรียน", "ห้อง", "แผน", "ผู้ตอบ", "ด้าน", "คำถาม", "คะแนน", "ข้อเสนอแนะ"].map(c).join(",")];
-  rows.forEach(r => Object.entries(JSON.parse(r.answers)).forEach(([id, v]) => out.push([RN, r.created_at, r.student_id, r.class, r.plan_name, ROLE[r.role], cm[id], qm[id], v, r.comment].map(c).join(","))));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + out.join("\n")], {type: "text/csv;charset=utf-8"}));
-  a.download = "survey-results.csv"; a.click();
+  const out = [["รอบ", "วันที่", "กลุ่ม", "รหัสนักเรียน", "กลุ่มย่อย (รหัสเข้าร่วม)", "ชั้น", "ห้อง", "เพศ", "แผน", "ด้าน", "ชนิด", "คำถาม", "คำตอบ", "ข้อเสนอแนะ"].map(c).join(",")];
+  rows.forEach(r => { let a = {}; try { a = JSON.parse(r.answers); } catch {}
+    Object.entries(a).forEach(([id, v]) => { const q = qm[id] || {};
+      out.push([RN, r.created_at, gname(r.role), r.student_id, r.code_label, r.grade, r.class, r.gender, r.plan_name, catName(q.category_id), QT[q.qtype], q.text || "#" + id, q.qtype === "plan" ? pn[v] || v : ansText(v), r.comment].map(c).join(",")); }); });
+  const x = document.createElement("a");
+  x.href = URL.createObjectURL(new Blob(["﻿" + out.join("\n")], {type: "text/csv;charset=utf-8"}));
+  x.download = "survey-results.csv"; x.click();
 };
 
 /* ---------- ตั้งค่า ---------- */
@@ -436,7 +598,7 @@ $("#s-csv").onclick = () => dl("students.csv", [["รหัสนักเรี
 
 /* ---------- รอบการประเมิน / ด้าน / ประกาศ / พิมพ์ ---------- */
 let TAB = "sum", CATS = [], ROUNDS = [], CUR = 0;
-const LOADERS = () => ({sum: loadSum, round: loadRounds, plan: loadPlans, q: loadQ, stu: loadStu, data: loadData, set: loadSet});
+const LOADERS = () => ({sum: loadSum, round: loadRounds, groups: loadGroups, codes: loadCodes, plan: loadPlans, q: loadQ, stu: loadStu, data: loadData, set: loadSet});
 $("#rid").onchange = () => LOADERS()[TAB]();
 $("#fprint").onclick = () => print();
 
@@ -463,15 +625,16 @@ $("#radd").onclick = async () => {
 
 async function loadCats() {
   CATS = (await api("categories")).categories;
-  $("#qcat").innerHTML = `<option value="">— ไม่ระบุด้าน —</option>` + CATS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-  $("#catl").innerHTML = CATS.length ? `<table><tr><th>ลำดับ</th><th>ด้าน</th><th></th></tr>` + CATS.map(c =>
-    `<tr><td>${c.sort}</td><td>${esc(c.name)}</td><td><button class="sm sec" onclick="editCat(${c.id})">แก้ไข</button> <button class="sm del" onclick="delCat(${c.id})">ลบ</button></td></tr>`).join("") + `</table>` : `<p class="mu">ยังไม่มีด้าน</p>`;
+  $("#qcat").innerHTML = catOpts("— ไม่ระบุด้าน —");
+  $("#cparent").innerHTML = `<option value="">ด้านหลัก</option>` + CATS.filter(c => !c.parent_id).map(c => `<option value="${c.id}">เป็นหมวดย่อยของ: ${esc(c.name)}</option>`).join("");
+  $("#catl").innerHTML = CATS.length ? `<table><tr><th>ลำดับ</th><th>ด้าน</th><th></th></tr>` + CATS.filter(c => !c.parent_id).flatMap(c => [c, ...CATS.filter(x => x.parent_id === c.id)]).map(c =>
+    `<tr><td>${c.sort}</td><td>${c.parent_id ? "&nbsp;&nbsp;↳ " : "<b>"}${esc(c.name)}${c.parent_id ? "" : "</b>"}</td><td><button class="sm sec" onclick="editCat(${c.id})">แก้ไข</button> <button class="sm del" onclick="delCat(${c.id})">ลบ</button></td></tr>`).join("") + `</table>` : `<p class="mu">ยังไม่มีด้าน</p>`;
 }
-window.editCat = id => { const c = CATS.find(x => x.id === id); $("#cid").value = c.id; $("#cname").value = c.name; $("#csort").value = c.sort; };
+window.editCat = id => { const c = CATS.find(x => x.id === id); $("#cid").value = c.id; $("#cname").value = c.name; $("#csort").value = c.sort; $("#cparent").value = c.parent_id || ""; };
 window.delCat = async id => { if (confirm("ลบด้านนี้? (คำถามในด้านนี้จะกลายเป็น 'ไม่ระบุด้าน')")) { await post({action: "category_delete", id}); await loadCats(); loadQ(); } };
-$("#cclr").onclick = () => { $("#cid").value = ""; $("#cname").value = ""; $("#csort").value = ""; };
+$("#cclr").onclick = () => { $("#cid").value = ""; $("#cname").value = ""; $("#csort").value = ""; $("#cparent").value = ""; };
 $("#csave").onclick = async () => {
-  try { await post({action: "category_save", id: $("#cid").value, name: $("#cname").value, sort: $("#csort").value}); $("#ce").textContent = ""; $("#cclr").click(); await loadCats(); loadQ(); }
+  try { await post({action: "category_save", id: $("#cid").value, name: $("#cname").value, sort: $("#csort").value, parent_id: $("#cparent").value}); $("#ce").textContent = ""; $("#cclr").click(); await loadCats(); loadQ(); }
   catch (e) { $("#ce").textContent = e.message; }
 };
 $("#scsave").onclick = async () => {

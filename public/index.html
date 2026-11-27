@@ -95,6 +95,26 @@ button.go.sm{width:auto;padding:0 26px}
 @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
 .done h1{font-size:1.4rem;margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.gcards{display:grid;gap:12px;margin-top:12px}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:2px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);cursor:pointer;text-align:left;font:inherit;transition:border-color .12s,transform .08s}
+.gcard:hover{border-color:var(--pr)}
+.gcard:active{transform:scale(.99)}
+.gcard .gi{flex:none;width:50px;height:50px;border-radius:15px;background:var(--sky);display:grid;place-items:center;font-size:1.6rem}
+.gcard b{display:block;font-family:"Prompt","Noto Sans Thai",sans-serif;font-size:1.05rem;font-weight:600}
+.gcard small{color:var(--mu)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:2px solid var(--bd);border-radius:14px;background:var(--card);cursor:pointer;flex-wrap:wrap}
+.opt input[type=radio],.opt input[type=checkbox]{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--pr)}
+.opt span{flex:1;min-width:0}
+.opt:has(input:checked){border-color:var(--pr);background:var(--sky)}
+.opt .oth{flex-basis:100%;margin-top:4px;padding:9px 12px;font-size:.95rem}
+.opt.na{margin-top:10px;border-style:dashed;color:var(--mu)}
+.sh{margin:18px 0 0;font-size:.98rem;color:var(--mu);font-weight:600}
+.q .qt{font-weight:500}
+.q textarea{margin-top:10px}
+.q select{margin-top:10px}
+.lnk2{margin-top:12px}
 </style>
 </head>
 <body>
@@ -108,44 +128,56 @@ button.go.sm{width:auto;padding:0 26px}
 
 <div class="wrap">
 
-<!-- ขั้นที่ 1: ค้นหารหัส -->
-<div class="card" id="s1">
+<!-- ขั้นที่ 0: เลือกกลุ่มผู้ตอบ -->
+<div class="card" id="s0">
   <div class="notice" id="closed" style="display:none">ขณะนี้ปิดรับแบบสอบถาม</div>
-  <label class="f" for="sid">รหัสนักเรียน</label>
-  <div class="mu" style="margin-bottom:10px">กรอกรหัสแล้วกดค้นหา ระบบจะแสดงชื่อและแบบสอบถามของสายการเรียนของคุณ</div>
-  <div class="row">
-    <input type="text" id="sid" inputmode="numeric" placeholder="เช่น 12345" maxlength="20" autocomplete="off">
-    <button class="go sm" id="search" disabled>ค้นหา</button>
-  </div>
-  <div id="manual" class="manual hide">
-    <div class="mu" id="mmsg"></div>
-    <label class="f" for="mplan" style="margin-top:12px">สายการเรียน</label>
-    <select id="mplan"><option value="">เลือกสาย</option></select>
-    <button class="go" id="manualgo">ไปที่แบบสอบถาม</button>
-  </div>
-  <div class="err" id="e1"></div>
+  <label class="f">ท่านเป็นใคร</label>
+  <div class="mu">เลือกกลุ่มของท่านเพื่อเริ่มทำแบบสอบถาม</div>
+  <div class="gcards" id="gcards"></div>
+  <div class="err" id="e0"></div>
 </div>
 
-<!-- ขั้นที่ 2: แบบสอบถามของสายนั้น -->
+<!-- ขั้นที่ 1: ยืนยันตัวตน (รหัสนักเรียน หรือ รหัสเข้าร่วม) -->
+<div class="card hide" id="s1">
+  <label class="f" id="gname" style="font-size:1.1rem"></label>
+  <div id="pid">
+    <div class="mu" style="margin-bottom:10px">กรอกรหัสนักเรียนแล้วกดค้นหา ระบบจะแสดงชื่อและแบบสอบถามที่ตรงกับชั้นและสายการเรียน</div>
+    <div class="row">
+      <input type="text" id="sid" inputmode="numeric" placeholder="เช่น 12345" maxlength="20" autocomplete="off">
+      <button class="go sm" id="search">ค้นหา</button>
+    </div>
+    <div id="manual" class="manual hide">
+      <div class="mu" id="mmsg"></div>
+      <label class="f" for="mplan" style="margin-top:12px">สายการเรียน</label>
+      <select id="mplan"><option value="">เลือกสาย</option></select>
+      <button class="go" id="manualgo">ไปที่แบบสอบถาม</button>
+    </div>
+  </div>
+  <div id="pcode" class="hide">
+    <div class="mu" style="margin-bottom:10px">กรอกรหัสเข้าร่วมที่ได้รับจากโรงเรียน</div>
+    <div class="row">
+      <input type="text" id="code" placeholder="เช่น 7K2QX" maxlength="12" autocomplete="off" style="text-transform:uppercase">
+      <button class="go sm" id="codego">เข้าร่วม</button>
+    </div>
+  </div>
+  <div class="err" id="e1"></div>
+  <div style="text-align:center"><button class="lnk" id="back1">← เลือกกลุ่มอื่น</button></div>
+</div>
+
+<!-- ขั้นที่ 2: แบบสอบถาม -->
 <div id="s2" class="hide">
   <div class="stick">
-    <div class="srow"><span id="wname"></span><button class="ghost" id="back">ค้นหารหัสอื่น</button></div>
+    <div class="srow"><span id="wname"></span><button class="ghost" id="back">เปลี่ยนกลุ่ม</button></div>
     <div class="prog"><div id="bar"></div></div>
     <div id="ptxt"></div>
   </div>
   <div class="card">
     <div class="chips" id="chips"></div>
-    <div class="roles" id="rolebar">
-      <div class="role" data-r="student">🎒 นักเรียนตอบ</div>
-      <div class="role" data-r="parent">👨‍👩‍👧 ผู้ปกครองตอบ</div>
-    </div>
-    <h2 id="t2"></h2>
+    <h2 id="t2" style="margin:0 0 4px;font-size:1.2rem"></h2>
     <div class="notice" id="already" style="display:none"></div>
     <div id="qwrap">
-      <p class="mu" style="margin:0">ให้คะแนน 1 (น้อยที่สุด) ถึง 5 (มากที่สุด)</p>
+      <p class="mu" style="margin:0" id="hint2">ให้คะแนน 1 (น้อยที่สุด) ถึง 5 (มากที่สุด) สำหรับข้อที่เป็นสเกล</p>
       <div id="qs"></div>
-      <label class="f" for="cm" style="margin-top:22px">ข้อเสนอแนะเพิ่มเติม</label>
-      <textarea id="cm" maxlength="500" rows="3" placeholder="พิมพ์ข้อเสนอแนะ (ไม่บังคับ)"></textarea>
       <div id="cons" class="hide">
         <b>ประกาศความเป็นส่วนตัว</b>
         <div class="mu" id="ctext" style="white-space:pre-wrap;margin:6px 0 10px"></div>
@@ -162,7 +194,7 @@ button.go.sm{width:auto;padding:0 26px}
   <div class="okc">✓</div>
   <h1>ขอบคุณที่ตอบแบบสอบถาม</h1>
   <p class="mu" style="margin:0 0 20px">บันทึกคำตอบของคุณเรียบร้อยแล้ว</p>
-  <button class="go" onclick="location.reload()">กลับหน้าแรก</button>
+  <button class="go" onclick="location.href=location.pathname">กลับหน้าแรก</button>
 </div>
 </div>
 
@@ -170,8 +202,12 @@ button.go.sm{width:auto;padding:0 26px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ID_OK = /^[A-Za-z0-9\-]{3,20}$/;
-let CFG = null, S = null, role = "student", list = [], TSID = null;
+const lab = o => String(o).replace(/^\*/, ""), isOther = o => String(o).startsWith("*");
+const matchLabel = (a, L) => a === L || (typeof a === "string" && a.startsWith(L + ": "));
+let CFG = null, G = null, S = null, CODE = "", AQ = [], TSID = null;
 const planName = id => (CFG.plans.find(p => p.id === id) || {}).name || "";
+const flagKey = () => "sv_done_" + CFG.round + "_" + G.gkey;
+const step = id => { ["s0", "s1", "s2", "s3"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("hero").classList.toggle("hide", id === "s2" || id === "s3"); scrollTo(0, 0); };
 
 fetch("/api/config").then(r => r.json()).then(c => {
   CFG = c;
@@ -181,10 +217,24 @@ fetch("/api/config").then(r => r.json()).then(c => {
   if (c.consent_required) { $("cons").classList.remove("hide"); $("ctext").textContent = c.consent_text; }
   if (c.turnstile) { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true; document.head.appendChild(s); }
   c.plans.forEach(p => $("mplan").add(new Option(p.name, p.id)));
-  if (c.open) $("search").disabled = false; else $("closed").style.display = "block";
-}).catch(() => $("e1").textContent = "โหลดข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้า");
+  if (!c.open || !c.groups.length) { $("closed").style.display = "block"; return; }
+  $("gcards").innerHTML = c.groups.map(g => `<button class="gcard" data-g="${esc(g.gkey)}"><span class="gi">${esc(g.icon || "👤")}</span><span><b>${esc(g.name)}</b><small>${g.kind === "roster" ? "ยืนยันด้วยรหัสนักเรียน" : g.kind === "code" ? "ใช้รหัสเข้าร่วม" : "ตอบได้ทันที"}</small></span></button>`).join("");
+  document.querySelectorAll(".gcard").forEach(b => b.onclick = () => chooseGroup(c.groups.find(g => g.gkey === b.dataset.g)));
+  const qc = new URLSearchParams(location.search).get("code");
+  if (qc) { $("code").value = qc; codeGo(true); }
+}).catch(() => $("e0").textContent = "โหลดข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้า");
 
-/* ---------- ค้นหารหัส ---------- */
+/* ---------- เลือกกลุ่ม / ยืนยันตัวตน ---------- */
+function chooseGroup(g) {
+  G = g; $("e1").textContent = ""; $("manual").classList.add("hide");
+  if (g.kind === "open") return begin({ sid: "", name: g.name, cls: "", grade: null, planId: null, no: null, done: {} }, g);
+  $("gname").textContent = g.icon + " " + g.name;
+  $("pid").classList.toggle("hide", g.kind !== "roster"); $("pcode").classList.toggle("hide", g.kind !== "code");
+  step("s1");
+}
+$("back1").onclick = () => { step("s0"); G = null; };
+$("back").onclick = () => { step("s0"); G = null; S = null; };
+
 async function search() {
   $("e1").textContent = ""; $("manual").classList.add("hide");
   const sid = $("sid").value.trim();
@@ -193,78 +243,154 @@ async function search() {
   try {
     const j = await (await fetch("/api/lookup?id=" + encodeURIComponent(sid))).json();
     if (!j.found) return $("e1").textContent = "ไม่พบรหัสนี้ในระบบ กรุณาตรวจสอบรหัสหรือติดต่อครู";
-    S = { sid, name: j.name, cls: j.class, planId: planName(j.plan_id) ? j.plan_id : null, no: j.no, done: j.done || {} };
-    if (S.planId) return openQ();
+    S = { sid, name: j.name, cls: j.class, grade: j.grade || null, planId: planName(j.plan_id) ? j.plan_id : null, no: j.no, done: j.done || {} };
+    if (S.planId) return begin(S, G);
     $("mmsg").textContent = "พบรหัสในระบบ แต่ยังไม่ได้กำหนดสาย กรุณาเลือกสายของคุณ";
     $("manual").classList.remove("hide");
   } catch { $("e1").textContent = "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่"; }
-  finally { $("search").disabled = !(CFG && CFG.open); }
+  finally { $("search").disabled = false; }
 }
 $("search").onclick = search;
 $("sid").onkeydown = e => { if (e.key === "Enter") search(); };
 $("sid").oninput = () => { $("manual").classList.add("hide"); $("e1").textContent = ""; };
-$("manualgo").onclick = () => {
-  const v = $("mplan").value; if (!v) return $("e1").textContent = "กรุณาเลือกสาย";
-  S.planId = Number(v); $("e1").textContent = ""; openQ();
-};
-$("back").onclick = () => {
-  $("s2").classList.add("hide"); $("s1").classList.remove("hide"); $("hero").classList.remove("hide");
-  $("sid").value = ""; $("manual").classList.add("hide"); S = null; scrollTo(0, 0);
-};
+$("manualgo").onclick = () => { const v = $("mplan").value; if (!v) return $("e1").textContent = "กรุณาเลือกสาย"; S.planId = Number(v); $("e1").textContent = ""; begin(S, G); };
+
+async function codeGo(auto) {
+  const code = $("code").value.trim().toUpperCase(); $("e1").textContent = "";
+  if (code.length < 4) return $("e1").textContent = "กรุณากรอกรหัสเข้าร่วม";
+  $("codego").disabled = true;
+  try {
+    const j = await (await fetch("/api/code?code=" + encodeURIComponent(code))).json();
+    if (!j.ok) { if (auto) { step("s0"); $("e0").textContent = j.error; } else $("e1").textContent = j.error; return; }
+    const g = CFG.groups.find(x => x.gkey === j.gkey);
+    if (!g) { $("e0").textContent = "กลุ่มนี้ปิดรับอยู่"; return step("s0"); }
+    if (G && G.gkey !== g.gkey && !auto) return $("e1").textContent = "รหัสนี้ไม่ใช่ของกลุ่มที่เลือก";
+    CODE = j.code; begin({ sid: "", name: j.label, cls: "", grade: null, planId: null, no: null, done: {} }, g);
+  } catch { $("e1").textContent = "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่"; }
+  finally { $("codego").disabled = false; }
+}
+$("codego").onclick = () => codeGo(false);
+$("code").onkeydown = e => { if (e.key === "Enter") codeGo(false); };
 
 /* ---------- แบบสอบถาม ---------- */
-function openQ() {
-  role = S.done.student && !S.done.parent ? "parent" : "student";
-  $("wname").textContent = S.name || "รหัส " + S.sid;
+function begin(st, g) {
+  S = st; G = g;
+  if (g.kind !== "roster" && localStorage.getItem(flagKey()) && !confirm("เครื่องนี้เคยส่งแบบสอบถามของกลุ่มนี้แล้ว\nต้องการส่งอีกครั้งในนามบุคคลอื่นใช่หรือไม่")) return step("s0");
+  $("wname").textContent = S.name || g.name;
   $("chips").innerHTML = "";
-  [["รหัส " + S.sid, ""], ...(S.cls ? [["ห้อง " + S.cls, ""]] : []), ...(S.no ? [["เลขที่ " + S.no, ""]] : []), ["สาย " + planName(S.planId), "y"]].forEach(([t, c]) => {
-    const e = document.createElement("span"); e.className = "chip " + c; e.textContent = t; $("chips").appendChild(e);
-  });
-  $("hero").classList.add("hide"); $("s1").classList.add("hide"); $("s2").classList.remove("hide"); scrollTo(0, 0);
-  renderQs();
+  const chips = [[g.name, "y"]];
+  if (g.kind === "roster") { chips.push(["รหัส " + S.sid, ""]); if (S.cls) chips.push(["ห้อง " + S.cls, ""]); if (S.no) chips.push(["เลขที่ " + S.no, ""]); chips.push(["สาย " + planName(S.planId), ""]); }
+  chips.forEach(([t, c]) => { const e = document.createElement("span"); e.className = "chip " + c; e.textContent = t; $("chips").appendChild(e); });
+  step("s2"); renderQs();
 }
-document.querySelectorAll("#rolebar .role").forEach(el => el.onclick = () => { role = el.dataset.r; renderQs(); });
 
-function prog() {
-  const n = list.filter(q => document.querySelector(`input[name=q${q.id}]:checked`)).length;
-  $("ptxt").textContent = list.length ? `ตอบแล้ว ${n} จาก ${list.length} ข้อ` : "";
-  $("bar").style.width = (list.length ? n / list.length * 100 : 0) + "%";
+const applicable = q => (!q.for_groups.length || q.for_groups.includes(G.gkey)) && (q.plan_id == null || q.plan_id === S.planId) && (!q.grades.length || (S.grade && q.grades.includes(String(S.grade))));
+
+function qHTML(q) {
+  const n = "q" + q.id;
+  if (q.qtype === "scale") {
+    const na = q.na_groups.includes(G.gkey) ? `<label class="opt na"><input type="radio" name="${n}" value="0"><span>ไม่ทราบ / ไม่เกี่ยวข้อง</span></label>` : "";
+    return `<div class="scale">${[1,2,3,4,5].map(v => `<label><input type="radio" name="${n}" value="${v}" aria-label="${v}"><span>${v}</span></label>`).join("")}</div><div class="legend"><span>น้อยที่สุด</span><span>มากที่สุด</span></div>${na}`;
+  }
+  if (q.qtype === "single" || q.qtype === "multi") {
+    const t = q.qtype === "single" ? "radio" : "checkbox";
+    return `<div class="opts">${q.options.map((o, i) => `<label class="opt"><input type="${t}" name="${n}" value="${esc(lab(o))}" data-o="${isOther(o) ? 1 : 0}"><span>${esc(lab(o))}</span>${isOther(o) ? `<input type="text" class="oth hide" data-for="${n}" maxlength="150" placeholder="ระบุ">` : ""}</label>`).join("")}</div>`;
+  }
+  if (q.qtype === "text") return `<textarea data-t="${q.id}" rows="3" maxlength="1500" placeholder="พิมพ์ข้อความ${q.required ? "" : " (ไม่บังคับ)"}"></textarea>`;
+  if (q.qtype === "plan") {
+    const grp = (lv, name) => { const l = CFG.plans.filter(p => (p.level || "") === lv); return l.length ? `<optgroup label="${name}">${l.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</optgroup>` : ""; };
+    return `<select data-p="${q.id}"><option value="">เลือกสายการเรียน</option>${grp("low", "มัธยมศึกษาตอนต้น")}${grp("high", "มัธยมศึกษาตอนปลาย")}${grp("", "ทุกระดับ")}</select>`;
+  }
+  return "";
 }
-$("qs").addEventListener("change", e => { const q = e.target.closest(".q"); if (q) q.classList.remove("miss"); prog(); });
 
 function renderQs() {
-  document.querySelectorAll("#rolebar .role").forEach(x => x.classList.toggle("on", x.dataset.r === role));
-  const R = role === "student" ? "นักเรียน" : "ผู้ปกครอง";
-  $("t2").textContent = "แบบสอบถาม (" + R + ")"; $("e2").textContent = "";
-  if (S.done[role]) {
-    list = []; prog();
-    $("qwrap").classList.add("hide"); $("already").style.display = "block";
+  const R = G.name; $("t2").textContent = "แบบสอบถาม" + (G.gkey === "student" ? " (นักเรียน)" : G.gkey === "parent" ? " (ผู้ปกครอง)" : ""); $("e2").textContent = "";
+  if (G.kind === "roster" && S.done[G.gkey]) {
+    AQ = []; prog(); $("qwrap").classList.add("hide"); $("already").style.display = "block";
     $("already").textContent = "รหัสนี้ได้ตอบแบบสอบถามในฐานะ" + R + "ในรอบนี้แล้ว ขอบคุณครับ/ค่ะ"; return;
   }
   $("already").style.display = "none"; $("qwrap").classList.remove("hide");
-  list = CFG.questions.filter(q => (q.plan_id === null || q.plan_id === S.planId) && (q.role === "both" || q.role === role));
-  const cn = id => (CFG.categories.find(x => x.id === id) || {name: ""}).name;
-  const co = id => { const k = CFG.categories.findIndex(x => x.id === id); return k < 0 ? 999 : k; };
-  list.sort((a, b) => co(a.category_id) - co(b.category_id));
-  let lastCat = -1;
-  $("qs").innerHTML = list.length ? list.map((q, i) => (q.category_id !== lastCat && (lastCat = q.category_id, cn(q.category_id)) ? `<h3 class="ch">${esc(cn(q.category_id))}</h3>` : "") + `
-    <div class="q" id="qq${q.id}"><div><span class="n">${i + 1}.</span>${esc(q.text)}</div>
-    <div class="scale">${[1,2,3,4,5].map(n => `<label><input type="radio" name="q${q.id}" value="${n}" aria-label="${n}"><span>${n}</span></label>`).join("")}</div>
-    <div class="legend"><span>น้อยที่สุด</span><span>มากที่สุด</span></div></div>`).join("") : `<p class="mu">ยังไม่มีแบบสอบถามสำหรับสายนี้</p>`;
-  $("send").classList.toggle("hide", !list.length);
-  prog();
+  AQ = CFG.questions.filter(applicable);
+  const tops = CFG.categories.filter(c => !c.parent_id), subsOf = id => CFG.categories.filter(c => c.parent_id === id);
+  const qOf = id => AQ.filter(q => q.category_id === id);
+  const qEl = q => `<div class="q" id="qq${q.id}" data-id="${q.id}"><div class="qt"><span class="n"></span>${esc(q.text)}${q.required ? "" : ' <span class="mu">(ไม่บังคับ)</span>'}</div>${qHTML(q)}</div>`;
+  let html = "";
+  for (const t of tops) {
+    const direct = qOf(t.id), subs = subsOf(t.id).map(s => ({ s, qs: qOf(s.id) })).filter(x => x.qs.length);
+    if (!direct.length && !subs.length) continue;
+    html += `<section class="cat"><h3 class="ch">${esc(t.name)}</h3>${direct.map(qEl).join("")}` +
+      subs.map(x => `<div class="sub"><h4 class="sh">${esc(x.s.name)}</h4>${x.qs.map(qEl).join("")}</div>`).join("") + `</section>`;
+  }
+  const known = new Set(CFG.categories.map(c => c.id)), rest = AQ.filter(q => !known.has(q.category_id));
+  if (rest.length) html += `<section class="cat">${rest.map(qEl).join("")}</section>`;
+  $("qs").innerHTML = AQ.length ? html : `<p class="mu">ยังไม่มีแบบสอบถามสำหรับกลุ่มนี้</p>`;
+  $("send").classList.toggle("hide", !AQ.length);
+  $("hint2").style.display = AQ.some(q => q.qtype === "scale") ? "block" : "none";
+  refresh();
   if (CFG.turnstile && window.turnstile && TSID === null) TSID = turnstile.render("#ts", {sitekey: CFG.turnstile});
 }
 
+/* คำตอบปัจจุบันของข้อหนึ่ง (undefined = ยังไม่ตอบ) */
+function getAns(q) {
+  const el = $("qq" + q.id); if (!el) return undefined;
+  if (q.qtype === "scale") { const c = el.querySelector("input[type=radio]:checked"); return c ? +c.value : undefined; }
+  if (q.qtype === "single") {
+    const c = el.querySelector("input[type=radio]:checked"); if (!c) return undefined;
+    if (c.dataset.o === "1") { const t = c.closest(".opt").querySelector(".oth").value.trim(); return t ? c.value + ": " + t : c.value; }
+    return c.value;
+  }
+  if (q.qtype === "multi") {
+    const a = [...el.querySelectorAll("input[type=checkbox]:checked")].map(c => {
+      if (c.dataset.o === "1") { const t = c.closest(".opt").querySelector(".oth").value.trim(); return t ? c.value + ": " + t : c.value; } return c.value; });
+    return a.length ? a : undefined;
+  }
+  if (q.qtype === "text") { const v = el.querySelector("textarea").value.trim(); return v || undefined; }
+  if (q.qtype === "plan") { const v = el.querySelector("select").value; return v ? Number(v) : undefined; }
+}
+function showMatch(a, labels) { if (a == null) return false; return (Array.isArray(a) ? a : [a]).some(x => labels.some(L => matchLabel(x, lab(L)))); }
+function visibleSet() {
+  const byId = new Map(AQ.map(q => [q.id, q])), memo = new Map();
+  const vis = q => {
+    if (memo.has(q.id)) return memo.get(q.id); memo.set(q.id, false); let ok = true;
+    if (q.show_if) { const p = byId.get(Number(q.show_if.q)); ok = !!p && vis(p) && showMatch(getAns(p), q.show_if.in || []); }
+    memo.set(q.id, ok); return ok;
+  };
+  const out = new Set(); AQ.forEach(q => { if (vis(q)) out.add(q.id); }); return out;
+}
+function refresh() {
+  const vs = visibleSet(); let n = 0;
+  AQ.forEach(q => { const el = $("qq" + q.id); el.classList.toggle("hide", !vs.has(q.id)); if (vs.has(q.id)) el.querySelector(".n").textContent = (++n) + ". "; });
+  document.querySelectorAll("#qs .sub").forEach(s => s.classList.toggle("hide", !s.querySelector(".q:not(.hide)")));
+  document.querySelectorAll("#qs .cat").forEach(s => s.classList.toggle("hide", !s.querySelector(".q:not(.hide)")));
+  prog(vs);
+}
+function prog(vs) {
+  vs = vs || visibleSet();
+  const req = AQ.filter(q => vs.has(q.id) && q.required), n = req.filter(q => getAns(q) !== undefined).length;
+  $("ptxt").textContent = req.length ? `ตอบแล้ว ${n} จาก ${req.length} ข้อที่จำเป็น` : "";
+  $("bar").style.width = (req.length ? n / req.length * 100 : 0) + "%";
+}
+$("qs").addEventListener("change", e => {
+  const o = e.target.closest(".opt");
+  if (o && e.target.matches("input[type=radio],input[type=checkbox]")) {
+    const q = e.target.closest(".q");
+    q.querySelectorAll(".opt").forEach(x => { const t = x.querySelector(".oth"), c = x.querySelector("input[type=radio],input[type=checkbox]"); if (t) t.classList.toggle("hide", !c.checked); });
+  }
+  const qq = e.target.closest(".q"); if (qq) qq.classList.remove("miss"); refresh();
+});
+$("qs").addEventListener("input", e => { if (e.target.matches("textarea,.oth")) { const qq = e.target.closest(".q"); if (qq) qq.classList.remove("miss"); prog(); } });
+
 $("send").onclick = async () => {
-  const answers = {};
-  for (const q of list) {
-    const c = document.querySelector(`input[name=q${q.id}]:checked`);
-    if (!c) {
-      const el = $("qq" + q.id); el.classList.add("miss"); el.scrollIntoView({behavior: "smooth", block: "center"});
-      return $("e2").textContent = "กรุณาตอบให้ครบทุกข้อ (ข้อที่ยังไม่ได้ตอบไฮไลต์เป็นสีเหลือง)";
+  const vs = visibleSet(), answers = {};
+  for (const q of AQ) {
+    if (!vs.has(q.id)) continue;
+    const a = getAns(q);
+    if (a === undefined) {
+      if (q.required) { const el = $("qq" + q.id); el.classList.add("miss"); el.scrollIntoView({behavior: "smooth", block: "center"}); return $("e2").textContent = "กรุณาตอบให้ครบทุกข้อที่จำเป็น (ข้อที่ยังไม่ได้ตอบไฮไลต์เป็นสีเหลือง)"; }
+      continue;
     }
-    answers[q.id] = +c.value;
+    answers[q.id] = a;
   }
   if (CFG.consent_required && !$("cchk").checked) return $("e2").textContent = "กรุณากดยินยอมประกาศความเป็นส่วนตัว";
   let tok = "";
@@ -272,10 +398,11 @@ $("send").onclick = async () => {
   $("e2").textContent = ""; $("send").disabled = true; $("send").textContent = "กำลังส่ง...";
   try {
     const r = await fetch("/api/submit", { method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ student_id: S.sid, plan_id: S.planId, role, answers, comment: $("cm").value.trim(), consent: $("cchk").checked, cf_token: tok }) });
+      body: JSON.stringify({ group: G.gkey, student_id: S.sid || undefined, code: CODE || undefined, plan_id: S.planId, answers, consent: $("cchk").checked, cf_token: tok }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "ส่งไม่สำเร็จ");
-    $("s2").classList.add("hide"); $("s3").classList.remove("hide"); scrollTo(0, 0);
+    if (G.kind !== "roster") localStorage.setItem(flagKey(), "1");
+    step("s3");
   } catch (e) {
     if (window.turnstile && TSID !== null) turnstile.reset(TSID);
     $("e2").textContent = e.message;

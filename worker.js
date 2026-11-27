@@ -4,8 +4,9 @@ import * as config from "./functions/api/config.js";
 import * as lookup from "./functions/api/lookup.js";
 import * as submit from "./functions/api/submit.js";
 import * as admin from "./functions/api/admin.js";
+import * as code from "./functions/api/code.js";
 
-const routes = { "/api/config": config, "/api/lookup": lookup, "/api/submit": submit, "/api/admin": admin };
+const routes = { "/api/config": config, "/api/lookup": lookup, "/api/submit": submit, "/api/admin": admin, "/api/code": code };
 const json = (d, s) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json" } });
 
 export default {
