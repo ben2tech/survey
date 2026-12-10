@@ -86,12 +86,13 @@ async function loadRes() {
   const box = $("#resbody");
   if (!R.ready) {
     box.innerHTML = `<div class="card"><h2>สถิติเพื่อการวิจัย</h2><p class="mu">คำนวณจากข้อมูลรอบที่เลือกด้านบน · ข้อแบบ "ระดับ 1–5" (ไม่นับ "ไม่ทราบ") · เลือกกรองกลุ่มตัวอย่างและปัจจัยที่ต้องการเปรียบเทียบได้</p>
-      <div class="bar"><select id="rf-g"></select><select id="rf-gr"><option value="">ทุกชั้น</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">ม.${n}</option>`).join("")}</select><select id="rf-p"></select><select id="rf-st"></select><select id="rf-s"><option value="">ทุกเพศ</option><option>ชาย</option><option>หญิง</option></select>
+      <div class="bar"><select id="rf-g"></select><select id="rf-gr"><option value="">ทุกชั้น</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">ม.${n}</option>`).join("")}</select><select id="rf-p"></select><select id="rf-st"></select><select id="rf-sub"></select><select id="rf-q"></select><select id="rf-qv"></select><select id="rf-s"><option value="">ทุกเพศ</option><option>ชาย</option><option>หญิง</option></select>
       <b>เปรียบเทียบตาม:</b><select id="rf-f">${Object.entries(FACT).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select>
       <button id="rf-go">คำนวณ</button><button class="sec" id="rf-print">พิมพ์รายงาน</button></div>
       <div class="bar"><button class="sec" id="rx-item">ตารางรายข้อ (CSV)</button><button class="sec" id="rx-cat">ตารางรายด้าน (CSV)</button><button class="sec" id="rx-cmp">ตารางเปรียบเทียบ (CSV)</button></div></div>
       <div id="rbody"></div>`;
-    ["#rf-g", "#rf-gr", "#rf-p", "#rf-s", "#rf-st", "#rf-f"].forEach(s => $(s).onchange = renderRes);
+    ["#rf-g", "#rf-gr", "#rf-p", "#rf-s", "#rf-st", "#rf-sub", "#rf-qv", "#rf-f"].forEach(s => $(s).onchange = renderRes);
+    $("#rf-q").onchange = () => { fillQV(); renderRes(); };
     $("#rf-go").onclick = loadRes; $("#rf-print").onclick = () => print();
     $("#rx-item").onclick = () => dlRows("research-items.csv", RES_OUT.items || []); $("#rx-cat").onclick = () => dlRows("research-categories.csv", RES_OUT.cats || []); $("#rx-cmp").onclick = () => dlRows("research-compare.csv", RES_OUT.cmp || []);
     R.ready = true;
@@ -103,14 +104,29 @@ async function loadRes() {
   R.rows = r.rows.map(x => { let a = {}; try { a = JSON.parse(x.answers); } catch {} return {...x, a}; });
   const kg = $("#rf-g").value, kp = $("#rf-p").value;
   $("#rf-g").innerHTML = `<option value="">ทุกกลุ่มผู้ตอบ</option>` + GROUPS.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
-  $("#rf-p").innerHTML = `<option value="">ทุกสาย</option>` + [...new Set(R.rows.map(x => x.plan_name).filter(Boolean))].sort(cmpTh).map(x => `<option>${esc(x)}</option>`).join("");
-  const kst = $("#rf-st").value;
-  $("#rf-st").innerHTML = `<option value="">ทุกสถานะ (ครู/ผู้บริหาร/กรรมการ ฯลฯ)</option>` + [...new Set(R.rows.filter(x => x.role !== "student" && x.role !== "parent").map(statusOf).filter(x => x !== "ไม่ระบุ"))].sort(cmpTh).map(x => `<option>${esc(x)}</option>`).join("");
+  const uniq = a => [...new Set(a)];
+  $("#rf-p").innerHTML = `<option value="">ทุกสาย</option>` + uniq([...(typeof PLANS !== "undefined" ? PLANS : []).map(p => p.name), ...R.rows.map(x => x.plan_name)].filter(Boolean)).sort(cmpTh).map(x => `<option>${esc(x)}</option>`).join("");
+  const kst = $("#rf-st").value, kq = $("#rf-q").value, kqv = $("#rf-qv").value;
+  const sq = statusQ(), stOpts = sq ? (sq.options || []).map(o => o.startsWith("*") ? o.slice(1) + " (ระบุเอง)" : o) : [];
+  $("#rf-st").innerHTML = `<option value="">ทุกสถานะ (ครู/ผู้บริหาร/กรรมการ ฯลฯ)</option>` + uniq([...stOpts, ...R.rows.filter(x => x.role !== "student" && x.role !== "parent").map(statusOf).filter(x => x !== "ไม่ระบุ")]).map(x => `<option>${esc(x)}</option>`).join("");
+  const bq = subQ(), ksub = $("#rf-sub").value;
+  $("#rf-sub").innerHTML = `<option value="">ทุกกลุ่มสาระฯ ที่สอน</option>` + (bq ? uniq([...(bq.options || []).filter(o => !o.startsWith("*")), "ผู้บริหาร", "กรรมการสถานศึกษา"]).map(o => `<option>${esc(o)}</option>`).join("") : "");
+  $("#rf-sub").style.display = bq ? "" : "none"; $("#rf-sub").value = ksub;
+  $("#rf-q").innerHTML = `<option value="">กรองตามคำถามอื่น (ไม่เลือก)</option>` + R.qs.filter(q => (q.qtype === "single" || q.qtype === "multi") && !(sq && q.id === sq.id) && !(bq && q.id === bq.id)).map(q => `<option value="${q.id}">#${q.id} ${esc(q.text.length > 40 ? q.text.slice(0, 40) + "..." : q.text)}</option>`).join("");
+  $("#rf-q").value = kq; fillQV(); $("#rf-qv").value = kqv;
   $("#rf-g").value = kg; $("#rf-p").value = kp; $("#rf-st").value = kst; renderRes();
 }
+const subQ = () => R.qs.find(q => q.qtype === "multi" && /^กลุ่มสาระการเรียนรู้ที่สอน/.test(q.text));
+const optLabel = o => o.startsWith("*") ? o.slice(1) : o;
+function fillQV() {
+  const q = R.qs.find(x => String(x.id) === $("#rf-q").value);
+  $("#rf-qv").style.display = q ? "" : "none";
+  $("#rf-qv").innerHTML = q ? `<option value="">ทุกตัวเลือก</option>` + (q.options || []).map(o => `<option value="${esc(optLabel(o))}">${esc(optLabel(o))}</option>`).join("") : "";
+}
+const hasAns = (r, qid, opt) => { const v = r.a[qid]; if (v == null) return false; return (Array.isArray(v) ? v : [v]).some(x => { x = String(x); return x === opt || x.startsWith(opt + ": "); }); };
 function renderRes() {
-  const fg = $("#rf-g").value, fgr = $("#rf-gr").value, fp = $("#rf-p").value, fs = $("#rf-s").value, fst = $("#rf-st").value, fk = $("#rf-f").value;
-  const rows = R.rows.filter(r => (!fg || r.role === fg) && (!fgr || String(r.grade) === fgr) && (!fp || r.plan_name === fp) && (!fs || r.gender === fs) && (!fst || statusOf(r) === fst));
+  const fg = $("#rf-g").value, fgr = $("#rf-gr").value, fp = $("#rf-p").value, fs = $("#rf-s").value, fst = $("#rf-st").value, fk = $("#rf-f").value, fsub = $("#rf-sub").value, fq = $("#rf-q").value, fqv = $("#rf-qv").value;
+  const rows = R.rows.filter(r => (!fg || r.role === fg) && (!fgr || String(r.grade) === fgr) && (!fp || r.plan_name === fp) && (!fs || r.gender === fs) && (!fst || statusOf(r) === fst) && (!fsub || !subQ() || hasAns(r, subQ().id, fsub)) && (!fq || !fqv || hasAns(r, fq, fqv)));
   const sc = R.qs.filter(q => q.qtype === "scale"), top = id => { const c = CATS.find(x => x.id === id); return c ? (c.parent_id || c.id) : 0; };
   const cn = id => (CATS.find(x => x.id === id) || {}).name || "ไม่ระบุด้าน";
   const out = {items: [["รหัส", "ด้าน", "ข้อความ", "N", "Mean", "SD", "Median", "Min", "Max", "% ระดับ 4-5", "ระดับ", "n1", "n2", "n3", "n4", "n5"]], cats: [["ด้าน", "จำนวนข้อ", "N", "Mean", "SD", "Median", "Min", "Max", "ระดับ", "Cronbach alpha", "ข้อ/จำนวนที่ใช้คำนวณ α"]], cmp: []};
