@@ -341,6 +341,31 @@ export async function onRequestPost({ request, env }) {
       if (stmts.length) await DB.batch(stmts);
       return json({ ok: true, saved: vals.length, errors: errors.slice(0, 50) });
     }
+    case "student_save": {
+      const norm = v => String(v == null ? "" : v).trim();
+      const oid = norm(b.old_id), id = norm(b.student_id);
+      if (!/^[A-Za-z0-9\-]{3,20}$/.test(id)) return json({ error: "รหัสนักเรียนไม่ถูกต้อง" }, 400);
+      const ex = await DB.prepare("SELECT student_id FROM students WHERE student_id=?").bind(oid || id).first();
+      if (oid && !ex) return json({ error: "ไม่พบนักเรียนเดิม (อาจถูกลบไปแล้ว)" }, 404);
+      if (oid && oid !== id && await DB.prepare("SELECT 1 FROM students WHERE student_id=?").bind(id).first()) return json({ error: "รหัส " + id + " มีอยู่ในระบบแล้ว" }, 409);
+      const prefix = norm(b.prefix).slice(0, 20), first = norm(b.first).slice(0, 60), last = norm(b.last).slice(0, 60);
+      const name = (prefix + first + (last ? " " + last : "")).trim();
+      if (!name) return json({ error: "กรุณากรอกชื่อ" }, 400);
+      const grade = norm(b.grade).slice(0, 10), room = norm(b.room).slice(0, 10), gl = /^\d+$/.test(grade) ? "ม." + grade : grade;
+      const cls = (gl && room ? gl + "/" + room : gl).slice(0, 20);
+      let pid = null;
+      if (b.plan_id !== "" && b.plan_id != null) { pid = Number(b.plan_id); if (!(await DB.prepare("SELECT id FROM plans WHERE id=?").bind(pid).first())) return json({ error: "ไม่พบสายนี้" }, 400); }
+      const sq = norm(b.seq), seq = sq !== "" && Number.isFinite(Number(sq)) ? Math.trunc(Number(sq)) : null;
+      const st = [];
+      if (oid && oid !== id) {
+        st.push(DB.prepare("UPDATE responses SET student_id=? WHERE student_id=?").bind(id, oid));
+        st.push(DB.prepare("DELETE FROM students WHERE student_id=?").bind(oid));
+      }
+      st.push(DB.prepare("INSERT INTO students (student_id,name,class,plan_id,prefix,first_name,last_name,grade,room,seq) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET name=excluded.name,class=excluded.class,plan_id=excluded.plan_id,prefix=excluded.prefix,first_name=excluded.first_name,last_name=excluded.last_name,grade=excluded.grade,room=excluded.room,seq=excluded.seq")
+        .bind(id, name, cls, pid, prefix || null, first || null, last || null, grade || null, room || null, seq));
+      await DB.batch(st);
+      return json({ ok: true });
+    }
     case "student_delete":
       await DB.prepare("DELETE FROM students WHERE student_id=?").bind(String(b.student_id || "")).run();
       return json({ ok: true });

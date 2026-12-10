@@ -77,7 +77,7 @@ body{padding:0}
 <div id="app" class="hide">
   <div class="topbar"><h1>⚙️ ระบบจัดการแบบสอบถาม</h1><div class="bar" style="margin:0"><span class="mu">รอบการประเมิน</span><select id="rid"></select><button class="sec" id="out">ออกจากระบบ</button></div></div>
   <div class="tabs" id="tabs">
-    <button data-t="sum" class="on">📊 สรุปผล</button><button data-t="round">🗓️ รอบการประเมิน</button><button data-t="groups">👥 กลุ่มผู้ตอบ</button><button data-t="codes">🔑 รหัสเข้าร่วม</button><button data-t="plan">🏫 แผนการเรียน</button>
+    <button data-t="sum" class="on">📊 สรุปผล</button><button data-t="round">🗓️ รอบการประเมิน</button><button data-t="res">📈 สถิติวิจัย</button><button data-t="groups">👥 กลุ่มผู้ตอบ</button><button data-t="codes">🔑 รหัสเข้าร่วม</button><button data-t="plan">🏫 แผนการเรียน</button>
     <button data-t="q">📝 คำถาม</button><button data-t="stu">👩‍🎓 รายชื่อนักเรียน</button><button data-t="data">🗂️ ข้อมูลผู้ตอบ</button><button data-t="set">⚙️ ตั้งค่า</button>
   </div>
 
@@ -106,6 +106,8 @@ body{padding:0}
       <div class="bar"><input id="rname" placeholder="ชื่อรอบ" maxlength="60"><button id="radd">สร้างรอบใหม่</button></div><div class="err" id="re"></div></div>
     <div class="card wide" id="rl"></div>
   </section>
+
+  <section id="t-res" class="hide"><div id="resbody"></div></section>
 
   <section id="t-groups" class="hide">
     <div class="card"><h2>เพิ่ม / แก้ไขกลุ่มผู้ตอบ</h2>
@@ -165,11 +167,11 @@ body{padding:0}
       <div class="bar"><label><input type="checkbox" id="screate" checked> สร้างสาย/แผนการเรียนใหม่อัตโนมัติ ถ้ายังไม่มีในระบบ</label></div>
       <div class="bar"><input type="file" id="sfile" accept=".csv,.txt,.xlsx,.xls" multiple><button class="sec" id="stpl">⬇️ ดาวน์โหลดไฟล์ตัวอย่าง</button></div>
       <div id="sprev"></div></div>
-    <div class="card"><h2>เพิ่มทีละคน</h2><div class="bar">
+    <div class="card"><h2>เพิ่ม / แก้ไขนักเรียนทีละคน <span class="mu" id="s-mode"></span></h2><div class="bar">
       <input id="s-id" placeholder="รหัส" style="width:100px" maxlength="20"><input id="s-pre" placeholder="คำนำหน้า" style="width:100px" maxlength="20">
       <input id="s-fn" placeholder="ชื่อ" style="width:130px" maxlength="60"><input id="s-ln" placeholder="นามสกุล" style="width:130px" maxlength="60">
       <input id="s-gr" placeholder="ชั้น" style="width:60px" maxlength="10"><input id="s-rm" placeholder="ห้อง" style="width:60px" maxlength="10"><input id="s-no" placeholder="เลขที่" style="width:70px" maxlength="4">
-      <select id="s-pl"></select><button id="s-add">บันทึก</button></div>
+      <select id="s-pl"></select><button id="s-add">บันทึก</button><button class="sec" id="s-clrf">ล้างฟอร์ม</button></div>
       <div class="err" id="s-e"></div></div>
     <div class="card"><div class="bar"><input id="s-q" placeholder="ค้นหารหัส/ชื่อ/ห้อง">
       <select id="s-fp"></select><select id="s-fc"></select>
@@ -449,16 +451,12 @@ async function loadData() {
 }
 window.delRow = async id => { if (confirm("ลบรายการนี้? (ผู้ตอบจะตอบใหม่ได้)")) { await post({action: "response_delete", id}); loadData(); } };
 $("#rst").onclick = async () => { if (confirm("ลบข้อมูลผู้ตอบของรอบ \"" + $("#rid").selectedOptions[0].text + "\" ทั้งหมด? ย้อนกลับไม่ได้") && confirm("ยืนยันอีกครั้ง")) { await post({action: "reset_responses", round_id: $("#rid").value}); loadData(); } };
-$("#csv").onclick = async () => {
-  const qs = (await api("questions")).questions, qm = Object.fromEntries(qs.map(q => [q.id, q])), RN = $("#rid").selectedOptions[0].text, pn = Object.fromEntries(PLANS.map(p => [p.id, p.name]));
-  const rows = (await api("responses", {round: $("#rid").value})).rows, c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const out = [["รอบ", "วันที่", "กลุ่ม", "รหัสนักเรียน", "กลุ่มย่อย (รหัสเข้าร่วม)", "ชั้น", "ห้อง", "เพศ", "แผน", "ด้าน", "ชนิด", "คำถาม", "คำตอบ", "ข้อเสนอแนะ"].map(c).join(",")];
-  rows.forEach(r => { let a = {}; try { a = JSON.parse(r.answers); } catch {}
-    Object.entries(a).forEach(([id, v]) => { const q = qm[id] || {};
-      out.push([RN, r.created_at, gname(r.role), r.student_id, r.code_label, r.grade, r.class, r.gender, r.plan_name, catName(q.category_id), QT[q.qtype], q.text || "#" + id, q.qtype === "plan" ? pn[v] || v : ansText(v), r.comment].map(c).join(",")); }); });
-  const x = document.createElement("a");
-  x.href = URL.createObjectURL(new Blob(["﻿" + out.join("\n")], {type: "text/csv;charset=utf-8"}));
-  x.download = "survey-results.csv"; x.click();
+$("#csv").onclick = async () => {   // 1 แถว = 1 ผู้ตอบ หัวคอลัมน์ = ข้อความคำถาม
+  const {qs, rows, RN} = await expData();
+  const cat = q => catName(q.category_id).replace(/ \(.*?\)/g, "");
+  const val = (q, v) => v == null ? "" : q.qtype === "scale" ? (v === 0 ? "ไม่ทราบ" : v) : cell(q, v);
+  dlRows("survey-results.csv", [["รอบ", "วันที่", "กลุ่มผู้ตอบ", "รหัสนักเรียน", "กลุ่มย่อย (รหัสเข้าร่วม)", "ชั้น", "ห้อง", "เพศ", "สาย/แผนการเรียน", ...qs.map(q => "Q" + q.id + " " + q.text), "ข้อเสนอแนะ"],
+    ...rows.map(r => [RN, r.created_at, gname(r.role), r.student_id || "", r.code_label || "", r.grade ? "ม." + r.grade : "", r.class || "", r.gender || "", r.plan_name || "", ...qs.map(q => val(q, r.a[q.id])), r.comment || ""])]);
 };
 
 
@@ -623,18 +621,23 @@ function renderStu() {
   $("#sl").innerHTML = `<p class="mu">ทั้งหมด ${STU.length} คน · ตรงเงื่อนไข ${L.length} คน (แสดงสูงสุด 300)</p>` + (L.length ?
     `<table><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ชั้น/ห้อง</th><th>เลขที่</th><th>สาย</th><th>นักเรียนตอบ</th><th>ผู้ปกครองตอบ</th><th></th></tr>` +
     L.slice(0, 300).map(s => `<tr><td>${esc(s.student_id)}</td><td>${esc(s.name)}</td><td>${esc(s.class)}</td><td>${esc(s.seq)}</td><td>${esc(s.plan_name || "—")}</td><td>${ok(s.sd)}</td><td>${ok(s.pd)}</td>
-    <td><button class="sm del" onclick="delStu('${esc(s.student_id)}')">ลบ</button></td></tr>`).join("") + `</table>` : "");
+    <td style="white-space:nowrap"><button class="sm sec" onclick="editStu('${esc(s.student_id)}')">แก้ไข</button> <button class="sm del" onclick="delStu('${esc(s.student_id)}')">ลบ</button></td></tr>`).join("") + `</table>` : "");
 }
 $("#s-q").oninput = renderStu; $("#s-f").onchange = renderStu; $("#s-fp").onchange = renderStu; $("#s-fc").onchange = renderStu;
 window.delStu = async id => { if (confirm("ลบนักเรียนรหัส " + id + " ออกจากรายชื่อ?")) { await post({action: "student_delete", student_id: id}); loadStu(); } };
 $("#s-clr").onclick = async () => { if (confirm("ล้างรายชื่อนักเรียนทั้งหมด? (ผลการตอบไม่ถูกลบ)")) { await post({action: "students_clear"}); loadStu(); } };
+let EDIT_STU = "";
+window.editStu = id => { const s = STU.find(x => x.student_id === id); if (!s) return; EDIT_STU = id;
+  $("#s-id").value = s.student_id; $("#s-pre").value = s.prefix || ""; $("#s-fn").value = s.first_name || (s.prefix ? "" : s.name) || ""; $("#s-ln").value = s.last_name || "";
+  $("#s-gr").value = s.grade || ""; $("#s-rm").value = s.room || ""; $("#s-no").value = s.seq ?? ""; $("#s-pl").value = s.plan_id ?? "";
+  $("#s-mode").textContent = "(กำลังแก้ไข " + id + ")"; $("#s-e").textContent = ""; $("#s-id").scrollIntoView({behavior: "smooth", block: "center"}); };
+const clrStu = () => { EDIT_STU = ""; ["#s-id", "#s-pre", "#s-fn", "#s-ln", "#s-gr", "#s-rm", "#s-no"].forEach(x => $(x).value = ""); $("#s-pl").value = ""; $("#s-mode").textContent = ""; };
+$("#s-clrf").onclick = clrStu;
 $("#s-add").onclick = async () => {
-  const p = PLANS.find(x => String(x.id) === $("#s-pl").value);
   try {
-    const j = await post({action: "students_import", rows: [{line: 1, student_id: $("#s-id").value, prefix: $("#s-pre").value, first: $("#s-fn").value, last: $("#s-ln").value,
-      grade: $("#s-gr").value, room: $("#s-rm").value, seq: $("#s-no").value, plan: p ? p.name : ""}]});
-    if (j.errors.length) throw new Error(j.errors[0]);
-    $("#s-e").textContent = ""; ["#s-id", "#s-fn", "#s-ln", "#s-no"].forEach(x => $(x).value = ""); loadStu();
+    await post({action: "student_save", old_id: EDIT_STU, student_id: $("#s-id").value, prefix: $("#s-pre").value, first: $("#s-fn").value, last: $("#s-ln").value,
+      grade: $("#s-gr").value, room: $("#s-rm").value, seq: $("#s-no").value, plan_id: $("#s-pl").value});
+    $("#s-e").textContent = ""; clrStu(); loadStu();
   } catch (e) { $("#s-e").textContent = e.message; }
 };
 $("#s-csv").onclick = () => dl("students.csv", [["รหัสนักเรียน", "คำนำหน้า", "ชื่อ", "นามสกุล", "สาย/แผนการเรียน", "ชั้น", "ห้อง", "เลขที่", "นักเรียนตอบ", "ผู้ปกครองตอบ"].map(csvc).join(","),
@@ -642,7 +645,7 @@ $("#s-csv").onclick = () => dl("students.csv", [["รหัสนักเรี
 
 /* ---------- รอบการประเมิน / ด้าน / ประกาศ / พิมพ์ ---------- */
 let TAB = "sum", CATS = [], ROUNDS = [], CUR = 0;
-const LOADERS = () => ({sum: loadSum, round: loadRounds, groups: loadGroups, codes: loadCodes, plan: loadPlans, q: loadQ, stu: loadStu, data: loadData, set: loadSet});
+const LOADERS = () => ({res: loadRes, sum: loadSum, round: loadRounds, groups: loadGroups, codes: loadCodes, plan: loadPlans, q: loadQ, stu: loadStu, data: loadData, set: loadSet});
 $("#rid").onchange = () => LOADERS()[TAB]();
 $("#fprint").onclick = () => print();
 
@@ -687,5 +690,6 @@ $("#scsave").onclick = async () => {
   $("#sm").textContent = "บันทึกแล้ว";
 };
 </script>
+<script src="/research.js"></script>
 </body>
 </html>
