@@ -20,5 +20,5 @@ CREATE TABLE responses (id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER N
 CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
 INSERT INTO rounds (name) VALUES ('ภาคเรียนที่ 2/2569');
 INSERT INTO settings VALUES ('survey_open','1'),('current_round','1'),('consent_required','1'), ('title','แบบสอบถามความพึงพอใจในการเรียน'), ('consent_text','ข้อมูลที่ท่านกรอก ได้แก่ รหัสนักเรียน แผนการเรียน และคำตอบแบบสอบถาม จะถูกใช้เพื่อประเมินและปรับปรุงคุณภาพการจัดการเรียนการสอนของโรงเรียนเท่านั้น'||char(10)||'ผู้ดูแลระบบที่โรงเรียนมอบหมายเท่านั้นที่เข้าถึงข้อมูลรายบุคคลได้ รายงานผลจะนำเสนอเป็นภาพรวม ไม่ระบุตัวบุคคล'||char(10)||'ข้อมูลจะถูกเก็บตามระยะเวลาที่โรงเรียนกำหนด ท่านสามารถติดต่อโรงเรียนเพื่อขอใช้สิทธิตามกฎหมายคุ้มครองข้อมูลส่วนบุคคลได้');
-INSERT INTO rgroups (gkey,name,icon,kind,active,sort) VALUES ('student','นักเรียน',char(127890),'roster',1,1),('parent','ผู้ปกครอง',char(128106),'roster',1,2),('staff','ครู ผู้บริหาร และกรรมการสถานศึกษา',char(127979),'code',1,3),('other','บุคคลอื่น ๆ',char(127760),'open',0,4);
+INSERT INTO rgroups (gkey,name,icon,kind,active,sort) VALUES ('student','นักเรียน','','roster',1,1),('parent','ผู้ปกครอง','','roster',1,2),('staff','ครู ผู้บริหาร และกรรมการสถานศึกษา','','code',1,3),('other','บุคคลอื่น ๆ','','open',0,4);
 INSERT INTO plans (name) VALUES ('CLIP'),('EP'),('EIS');

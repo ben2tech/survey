@@ -78,11 +78,11 @@ button.go.sm{width:auto;padding:0 26px}
 .q:last-child{border-bottom:0}
 .q .n{color:var(--pr);font-weight:700;margin-right:6px}
 .q.miss{background:var(--ye2);box-shadow:0 0 0 2px var(--ye);padding-left:10px;padding-right:10px;border-radius:12px;border-bottom-color:transparent}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
 .scale label{position:relative;display:block}
 .scale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.scale span{display:grid;place-items:center;height:52px;border:2px solid var(--bd);border-radius:14px;background:var(--card);font-family:"Prompt",sans-serif;font-weight:600;font-size:1.1rem;transition:background .12s,border-color .12s}
-.scale input:checked+span{background:var(--pr);border-color:var(--pr);color:var(--onpr);box-shadow:0 0 0 3px var(--ye)}
+.scale span{display:grid;place-items:center;height:36px;border:2px solid var(--bd);border-radius:10px;background:var(--card);font-family:"Prompt",sans-serif;font-weight:600;font-size:1rem;transition:background .12s,border-color .12s}
+.scale input:checked+span{background:var(--pr);border-color:var(--pr);color:var(--onpr);box-shadow:0 0 0 2px var(--ye)}
 .scale input:focus-visible+span{outline:3px solid var(--tx);outline-offset:2px}
 @media(hover:hover){.scale label:hover span{border-color:var(--pr)}}
 .legend{display:flex;justify-content:space-between;color:var(--mu);font-size:.8rem;margin-top:5px}
@@ -227,7 +227,7 @@ fetch("/api/config").then(r => r.json()).then(c => {
 function chooseGroup(g) {
   G = g; $("e1").textContent = ""; $("manual").classList.add("hide");
   if (g.kind === "open") return begin({ sid: "", name: g.name, cls: "", grade: null, planId: null, no: null, done: {} }, g);
-  $("gname").textContent = g.icon + " " + g.name;
+  $("gname").textContent = g.name;
   $("pid").classList.toggle("hide", g.kind !== "roster"); $("pcode").classList.toggle("hide", g.kind !== "code");
   step("s1");
 }

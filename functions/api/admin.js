@@ -77,7 +77,13 @@ export async function onRequestGet({ request, env }) {
     if (cls) { sql += " AND r.class=?"; bind.push(cls); }
     if (grade) { sql += " AND r.grade=?"; bind.push(grade); }
     if (code) { sql += " AND r.code_id=?"; bind.push(Number(code)); }
-    const rows = (await DB.prepare(sql).bind(...bind).all()).results;
+    let rows = (await DB.prepare(sql).bind(...bind).all()).results;
+    /* ตัวกรองสถานะผู้ตอบ (ข้อ "สถานะผู้ตอบแบบสอบถาม" เช่น ครูผู้สอน / ผู้บริหาร / กรรมการสถานศึกษา) */
+    const sq = await DB.prepare("SELECT id FROM questions WHERE qtype='single' AND text LIKE 'สถานะผู้ตอบ%' ORDER BY id LIMIT 1").first();
+    const stOf = r => { if (!sq) return null; try { const v = JSON.parse(r.answers)[sq.id]; return v == null ? null : String(v).split(": ")[0]; } catch { return null; } };
+    const statuses = [...new Set((await DB.prepare("SELECT answers FROM responses WHERE round_id=?").bind(rid).all()).results.map(stOf).filter(Boolean))];
+    const status = P("status");
+    if (status) rows = rows.filter(r => stOf(r) === status);
     const qrows = (await DB.prepare("SELECT * FROM questions").all()).results.map(shapeQ);
     const catRows = (await DB.prepare("SELECT id,name,parent_id,sort FROM categories ORDER BY sort,id").all()).results;
     const catById = Object.fromEntries(catRows.map(c => [c.id, c]));
@@ -138,7 +144,7 @@ export async function onRequestGet({ request, env }) {
     const topOrder = catRows.filter(c => !c.parent_id).map(c => c.id).concat([0]);
     const bl = x => ({ count: x.count, avg: av(x) });
     return json({
-      round: (rn.find(x => x.id === rid) || {}).name || "", rate, total, byGroup, overall: cnt ? tot / cnt : null, classes, groups,
+      round: (rn.find(x => x.id === rid) || {}).name || "", rate, total, byGroup, overall: cnt ? tot / cnt : null, classes, groups, statuses,
       byPlan: Object.values(byPlan).map(p => ({ name: p.name, ...bl(p) })),
       byCat: topOrder.filter(k => byTop[k]).map(k => ({ name: byTop[k].name, n: byTop[k].n, avg: av(byTop[k]),
         subs: Object.values(byTop[k].subs).map(s => ({ name: s.name, n: s.n, avg: av(s) })) })),
@@ -251,7 +257,7 @@ export async function onRequestPost({ request, env }) {
       const gkey = String(b.gkey || "").trim().toLowerCase(), name = String(b.name || "").trim().slice(0, 60);
       if (!/^[a-z][a-z0-9_]{1,19}$/.test(gkey)) return json({ error: "รหัสกลุ่มใช้ตัวอักษรอังกฤษพิมพ์เล็ก/ตัวเลข/_ 2–20 ตัว" }, 400);
       if (!name) return json({ error: "กรุณากรอกชื่อกลุ่ม" }, 400);
-      const kind = ["roster", "code", "open"].includes(b.kind) ? b.kind : "code", icon = String(b.icon || "👤").slice(0, 8);
+      const kind = ["roster", "code", "open"].includes(b.kind) ? b.kind : "code", icon = String(b.icon || "").slice(0, 8);
       if (["student", "parent"].includes(gkey) && kind !== "roster") return json({ error: "กลุ่มนักเรียน/ผู้ปกครองต้องยืนยันด้วยรหัสนักเรียนเท่านั้น" }, 400);
       if (kind === "roster" && !["student", "parent"].includes(gkey)) return json({ error: "กลุ่มที่ยืนยันด้วยรหัสนักเรียนมีได้เฉพาะ student และ parent" }, 400);
       const ex = await DB.prepare("SELECT gkey FROM rgroups WHERE gkey=?").bind(gkey).first();

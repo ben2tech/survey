@@ -88,8 +88,8 @@ async function loadRes() {
     box.innerHTML = `<div class="card"><h2>สถิติเพื่อการวิจัย</h2><p class="mu">คำนวณจากข้อมูลรอบที่เลือกด้านบน · ข้อแบบ "ระดับ 1–5" (ไม่นับ "ไม่ทราบ") · เลือกกรองกลุ่มตัวอย่างและปัจจัยที่ต้องการเปรียบเทียบได้</p>
       <div class="bar"><select id="rf-g"></select><select id="rf-gr"><option value="">ทุกชั้น</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">ม.${n}</option>`).join("")}</select><select id="rf-p"></select><select id="rf-st"></select><select id="rf-s"><option value="">ทุกเพศ</option><option>ชาย</option><option>หญิง</option></select>
       <b>เปรียบเทียบตาม:</b><select id="rf-f">${Object.entries(FACT).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select>
-      <button id="rf-go">คำนวณ</button><button class="sec" id="rf-print">🖨️ พิมพ์รายงาน</button></div>
-      <div class="bar"><button class="sec" id="rx-item">⬇️ ตารางรายข้อ (CSV)</button><button class="sec" id="rx-cat">⬇️ ตารางรายด้าน (CSV)</button><button class="sec" id="rx-cmp">⬇️ ตารางเปรียบเทียบ (CSV)</button></div></div>
+      <button id="rf-go">คำนวณ</button><button class="sec" id="rf-print">พิมพ์รายงาน</button></div>
+      <div class="bar"><button class="sec" id="rx-item">ตารางรายข้อ (CSV)</button><button class="sec" id="rx-cat">ตารางรายด้าน (CSV)</button><button class="sec" id="rx-cmp">ตารางเปรียบเทียบ (CSV)</button></div></div>
       <div id="rbody"></div>`;
     ["#rf-g", "#rf-gr", "#rf-p", "#rf-s", "#rf-st", "#rf-f"].forEach(s => $(s).onchange = renderRes);
     $("#rf-go").onclick = loadRes; $("#rf-print").onclick = () => print();
@@ -99,7 +99,7 @@ async function loadRes() {
   $("#rbody").innerHTML = `<div class="card"><p class="mu">กำลังโหลดข้อมูล...</p></div>`;
   if (!GROUPS.length) await loadGroups();
   const [q, r] = await Promise.all([api("questions"), api("responses", {round: $("#rid").value})]);
-  R.qs = q.questions.filter(x => x.active); R.rn = $("#rid").selectedOptions[0].text.replace(" (ปัจจุบัน)", "").replace(" 🔒", "");
+  R.qs = q.questions.filter(x => x.active); R.rn = $("#rid").selectedOptions[0].text.replace(" (ปัจจุบัน)", "").replace(" (ปิด)", "");
   R.rows = r.rows.map(x => { let a = {}; try { a = JSON.parse(x.answers); } catch {} return {...x, a}; });
   const kg = $("#rf-g").value, kp = $("#rf-p").value;
   $("#rf-g").innerHTML = `<option value="">ทุกกลุ่มผู้ตอบ</option>` + GROUPS.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");

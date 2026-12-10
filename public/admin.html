@@ -68,25 +68,25 @@ body{padding:0}
 <div class="wrap">
 
 <div class="card" id="login" style="max-width:380px;margin-top:60px">
-  <h1>🔐 เข้าสู่ระบบผู้ดูแล</h1>
+  <h1>เข้าสู่ระบบผู้ดูแล</h1>
   <p class="mu">กรอกรหัสผ่านผู้ดูแล</p>
   <div class="bar"><input type="password" id="pw" placeholder="รหัสผ่าน" style="flex:1"><button id="lg">เข้าสู่ระบบ</button></div>
   <div class="err" id="le"></div>
 </div>
 
 <div id="app" class="hide">
-  <div class="topbar"><h1>⚙️ ระบบจัดการแบบสอบถาม</h1><div class="bar" style="margin:0"><span class="mu">รอบการประเมิน</span><select id="rid"></select><button class="sec" id="out">ออกจากระบบ</button></div></div>
+  <div class="topbar"><h1>ระบบจัดการแบบสอบถาม</h1><div class="bar" style="margin:0"><span class="mu">รอบการประเมิน</span><select id="rid"></select><button class="sec" id="out">ออกจากระบบ</button></div></div>
   <div class="tabs" id="tabs">
-    <button data-t="sum" class="on">📊 สรุปผล</button><button data-t="round">🗓️ รอบการประเมิน</button><button data-t="res">📈 สถิติวิจัย</button><button data-t="groups">👥 กลุ่มผู้ตอบ</button><button data-t="codes">🔑 รหัสเข้าร่วม</button><button data-t="plan">🏫 แผนการเรียน</button>
-    <button data-t="q">📝 คำถาม</button><button data-t="stu">👩‍🎓 รายชื่อนักเรียน</button><button data-t="data">🗂️ ข้อมูลผู้ตอบ</button><button data-t="set">⚙️ ตั้งค่า</button>
+    <button data-t="sum" class="on">สรุปผล</button><button data-t="round">รอบการประเมิน</button><button data-t="res">สถิติวิจัย</button><button data-t="groups">กลุ่มผู้ตอบ</button><button data-t="codes">รหัสเข้าร่วม</button><button data-t="plan">แผนการเรียน</button>
+    <button data-t="q">คำถาม</button><button data-t="stu">รายชื่อนักเรียน</button><button data-t="data">ข้อมูลผู้ตอบ</button><button data-t="set">ตั้งค่า</button>
   </div>
 
   <section id="t-sum">
     <div id="phead" class="print-only"></div>
     <div class="card"><div class="bar">
       <select id="fp"></select>
-      <select id="fr"><option value="">ทุกกลุ่มผู้ตอบ</option></select><select id="fg"><option value="">ทุกชั้น</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="fk"><option value="">ทุกรหัสกลุ่มย่อย</option></select>
-      <select id="fc"><option value="">ทุกห้อง</option></select><button id="fgo">แสดงผล</button><button class="sec" id="xwide">⬇️ ข้อมูลดิบ (1 แถว = 1 ผู้ตอบ)</button><button class="sec" id="xstat">⬇️ สถิติรายข้อ</button><button class="sec" id="xbook">⬇️ รายการรหัสคำถาม</button><button class="sec" id="fprint">🖨️ พิมพ์รายงาน / บันทึก PDF</button></div>
+      <select id="fr"><option value="">ทุกกลุ่มผู้ตอบ</option></select><select id="fg"><option value="">ทุกชั้น</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><select id="fk"><option value="">ทุกรหัสกลุ่มย่อย</option></select><select id="fst"><option value="">ทุกสถานะ (ครู/ผู้บริหาร/กรรมการ)</option></select>
+      <select id="fc"><option value="">ทุกห้อง</option></select><button id="fgo">แสดงผล</button><button class="sec" id="xwide">ข้อมูลดิบ (1 แถว = 1 ผู้ตอบ)</button><button class="sec" id="xstat">สถิติรายข้อ</button><button class="sec" id="xbook">รายการรหัสคำถาม</button><button class="sec" id="fprint">พิมพ์รายงาน / บันทึก PDF</button></div>
       <div class="grid" id="cards"></div></div>
     <div class="card"><h2>สรุปรายแผนการเรียน</h2><div class="wide" id="bp"></div></div>
     <div class="card"><h2>สรุปรายด้าน</h2><div class="wide" id="bc"></div></div>
@@ -112,7 +112,7 @@ body{padding:0}
   <section id="t-groups" class="hide">
     <div class="card"><h2>เพิ่ม / แก้ไขกลุ่มผู้ตอบ</h2>
       <p class="mu">นักเรียนและผู้ปกครองยืนยันด้วยรหัสนักเรียนในรายชื่อ · กลุ่มอื่นเข้าด้วย <b>รหัสเข้าร่วม</b> (ชนิด "รหัส") หรือเข้าได้เลยไม่ต้องใช้รหัส (ชนิด "เปิดทั่วไป") · ปุ่ม "เปิด/ปิดรอบนี้" มีผลเฉพาะรอบที่เลือกด้านบน</p>
-      <div class="bar"><input id="gkey" placeholder="รหัสกลุ่ม (อังกฤษ เช่น staff)" style="width:190px" maxlength="20"><input id="gname" placeholder="ชื่อกลุ่ม" maxlength="60" style="flex:1;min-width:200px"><input id="gicon" placeholder="ไอคอน" style="width:70px" maxlength="4">
+      <div class="bar"><input id="gkey" placeholder="รหัสกลุ่ม (อังกฤษ เช่น staff)" style="width:190px" maxlength="20"><input id="gname" placeholder="ชื่อกลุ่ม" maxlength="60" style="flex:1;min-width:200px"><input id="gicon" type="hidden">
       <select id="gkind"><option value="roster" hidden>ใช้รหัสนักเรียน</option><option value="code">ใช้รหัสเข้าร่วม</option><option value="open">เปิดทั่วไป (ไม่ใช้รหัส)</option></select>
       <label><input type="checkbox" id="gact" checked> เปิดใช้งาน</label><button id="gsave">บันทึก</button><button class="sec" id="gclr">ล้างฟอร์ม</button></div><div class="err" id="ge"></div></div>
     <div class="card wide" id="gl"></div>
@@ -138,7 +138,7 @@ body{padding:0}
   <section id="t-q" class="hide">
     <div class="card"><h2>นำเข้าชุดคำถามประเมินหลักสูตร</h2>
       <p class="mu">นำเข้าแบบประเมินหลักสูตร (ฉบับนักเรียน / ผู้ปกครอง / ครู-ผู้บริหาร-กรรมการ) ที่เตรียมไว้ในระบบ ข้ามชั้น ม.1–6 อัตโนมัติ · นำเข้าซ้ำได้ ข้อความที่แก้ไว้จะถูกเขียนทับเฉพาะข้อที่มาจากชุดนี้ (รหัสข้อ 1001 ขึ้นไป)</p>
-      <div class="bar"><label><input type="checkbox" id="seeddeact" checked> ปิดคำถามเดิม (ตัวอย่างรุ่นแรก) ที่มีรหัสน้อยกว่า 1000</label><button id="seedgo">⬇️ นำเข้าชุดคำถาม</button></div><div id="seedmsg" class="mu"></div></div>
+      <div class="bar"><label><input type="checkbox" id="seeddeact" checked> ปิดคำถามเดิม (ตัวอย่างรุ่นแรก) ที่มีรหัสน้อยกว่า 1000</label><button id="seedgo">นำเข้าชุดคำถาม</button></div><div id="seedmsg" class="mu"></div></div>
     <div class="card"><h2>เพิ่ม / แก้ไขคำถาม <span class="mu" id="qmode"></span></h2>
       <input type="hidden" id="qid">
       <div class="bar"><input id="qtext" placeholder="ข้อความคำถาม" maxlength="400" style="flex:1;min-width:260px">
@@ -165,7 +165,7 @@ body{padding:0}
       <p class="mu">ระบบอ่านจาก <b>หัวคอลัมน์ในแถวแรก</b> ไม่ต้องเรียงคอลัมน์ตามลำดับ: <b>รหัสนักเรียน, คำนำหน้า, ชื่อ, นามสกุล, สาย/แผนการเรียน, ชั้น, ห้อง, เลขที่</b>
         · เลือกได้ <b>หลายไฟล์พร้อมกัน</b> · ไฟล์ .xlsx อ่านได้ทุกชีต (ถ้าชีตไม่มีคอลัมน์สาย จะใช้ชื่อชีตเป็นสาย) · รหัสซ้ำจะถูกอัปเดตทับ</p>
       <div class="bar"><label><input type="checkbox" id="screate" checked> สร้างสาย/แผนการเรียนใหม่อัตโนมัติ ถ้ายังไม่มีในระบบ</label></div>
-      <div class="bar"><input type="file" id="sfile" accept=".csv,.txt,.xlsx,.xls" multiple><button class="sec" id="stpl">⬇️ ดาวน์โหลดไฟล์ตัวอย่าง</button></div>
+      <div class="bar"><input type="file" id="sfile" accept=".csv,.txt,.xlsx,.xls" multiple><button class="sec" id="stpl">ดาวน์โหลดไฟล์ตัวอย่าง</button></div>
       <div id="sprev"></div></div>
     <div class="card"><h2>เพิ่ม / แก้ไขนักเรียนทีละคน <span class="mu" id="s-mode"></span></h2><div class="bar">
       <input id="s-id" placeholder="รหัส" style="width:100px" maxlength="20"><input id="s-pre" placeholder="คำนำหน้า" style="width:100px" maxlength="20">
@@ -176,12 +176,12 @@ body{padding:0}
     <div class="card"><div class="bar"><input id="s-q" placeholder="ค้นหารหัส/ชื่อ/ห้อง">
       <select id="s-fp"></select><select id="s-fc"></select>
       <select id="s-f"><option value="">ทุกสถานะ</option><option value="ns">ยังไม่ตอบ (นักเรียน)</option><option value="np">ยังไม่ตอบ (ผู้ปกครอง)</option></select>
-      <button class="sec" id="s-csv">⬇️ ส่งออกรายการนี้</button><button class="del" id="s-clr">ล้างรายชื่อทั้งหมด</button></div>
+      <button class="sec" id="s-csv">ส่งออกรายการนี้</button><button class="del" id="s-clr">ล้างรายชื่อทั้งหมด</button></div>
       <div class="wide" id="sl"></div></div>
   </section>
 
   <section id="t-data" class="hide">
-    <div class="card"><div class="bar"><button id="csv">⬇️ ส่งออก CSV</button><button class="del" id="rst">ล้างข้อมูลรอบนี้</button></div>
+    <div class="card"><div class="bar"><button id="csv">ส่งออก CSV</button><button class="del" id="rst">ล้างข้อมูลรอบนี้</button></div>
       <div class="wide" id="dt"></div></div>
   </section>
 
@@ -253,7 +253,7 @@ async function loadPlans() {
   $("#qplan").innerHTML = opt("ทุกแผน (คำถามกลาง)"); $("#s-pl").innerHTML = opt("— ไม่ระบุแผน —");
   $("#fp").value = keep[0]; $("#qf").value = keep[1];
   $("#pl").innerHTML = `<table><tr><th>ชื่อแผน</th><th>ระดับ</th><th>สถานะ</th><th></th></tr>` + PLANS.map(p =>
-    `<tr><td>${esc(p.name)}</td><td>${LVL[p.level || ""]}</td><td>${p.active ? "✅ เปิด" : "⛔ ปิด"}</td><td><button class="sm sec" onclick="editPlan(${p.id})">แก้ไข</button></td></tr>`).join("") + `</table>`;
+    `<tr><td>${esc(p.name)}</td><td>${LVL[p.level || ""]}</td><td>${p.active ? "เปิด" : "ปิด"}</td><td><button class="sm sec" onclick="editPlan(${p.id})">แก้ไข</button></td></tr>`).join("") + `</table>`;
 }
 window.editPlan = id => { const p = PLANS.find(x => x.id === id); $("#pid").value = p.id; $("#pname").value = p.name; $("#plevel").value = p.level || ""; $("#pact").checked = !!p.active; scrollTo(0, 0); };
 $("#pclr").onclick = () => { $("#pid").value = ""; $("#pname").value = ""; $("#plevel").value = ""; $("#pact").checked = true; };
@@ -274,20 +274,20 @@ async function loadGroups() {
   $("#cgk").innerHTML = cg.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
   $("#cf").innerHTML = `<option value="">ทุกกลุ่ม</option>` + cg.map(g => `<option value="${esc(g.gkey)}">${esc(g.name)}</option>`).join("");
   $("#fr").value = keep[0]; $("#qfg").value = keep[1]; if (keep[2]) $("#cgk").value = keep[2]; $("#cf").value = keep[3];
-  const cb = (box, name) => GROUPS.map(g => `<label style="margin-right:10px"><input type="checkbox" name="${name}" value="${esc(g.gkey)}"> ${esc(g.icon || "")} ${esc(g.name)}</label>`).join("");
+  const cb = (box, name) => GROUPS.map(g => `<label style="margin-right:10px"><input type="checkbox" name="${name}" value="${esc(g.gkey)}"> ${esc(g.name)}</label>`).join("");
   const sel = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
   const sg = sel("qg"), sn = sel("qn");
   $("#qgrp").innerHTML = cb("#qgrp", "qg"); $("#qna").innerHTML = cb("#qna", "qn");
   sg.forEach(v => { const e = document.querySelector(`input[name=qg][value="${v}"]`); if (e) e.checked = true; });
   sn.forEach(v => { const e = document.querySelector(`input[name=qn][value="${v}"]`); if (e) e.checked = true; });
   $("#gl").innerHTML = `<table><tr><th>กลุ่ม</th><th>วิธียืนยันตัวตน</th><th>ชั้นที่ตอบได้</th><th>ตอบแล้ว (รอบที่เลือก)</th><th>สถานะระบบ</th><th>รอบนี้</th><th></th></tr>` + GROUPS.map(g =>
-    `<tr><td>${esc(g.icon || "")} <b>${esc(g.name)}</b> <span class="mu">(${esc(g.gkey)})</span></td><td>${KIND[g.kind] || g.kind}</td><td>${g.kind === "roster" ? [1,2,3,4,5,6].map(n => `<label style="margin-right:6px;white-space:nowrap"><input type="checkbox" class="gg" data-g="${esc(g.gkey)}" value="${n}" ${(g.grades || []).includes(String(n)) ? "checked" : ""} onchange="saveGrades('${esc(g.gkey)}')"> ม.${n}</label>`).join("") + `<div class="mu">ไม่ติ๊ก = ทุกชั้น</div>` : "—"}</td><td>${g.count}</td><td>${g.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
-    <td>${g.open ? "🟢 เปิดรับ" : "🔒 ปิดรับ"} <button class="sm sec" onclick="togGroup('${esc(g.gkey)}',${g.open ? 0 : 1})">${g.open ? "ปิดรอบนี้" : "เปิดรอบนี้"}</button></td>
+    `<tr><td><b>${esc(g.name)}</b> <span class="mu">(${esc(g.gkey)})</span></td><td>${KIND[g.kind] || g.kind}</td><td>${g.kind === "roster" ? [1,2,3,4,5,6].map(n => `<label style="margin-right:6px;white-space:nowrap"><input type="checkbox" class="gg" data-g="${esc(g.gkey)}" value="${n}" ${(g.grades || []).includes(String(n)) ? "checked" : ""} onchange="saveGrades('${esc(g.gkey)}')"> ม.${n}</label>`).join("") + `<div class="mu">ไม่ติ๊ก = ทุกชั้น</div>` : "—"}</td><td>${g.count}</td><td>${g.active ? "ใช้งาน" : "ปิด"}</td>
+    <td>${g.open ? "เปิดรับ" : "ปิดรับ"} <button class="sm sec" onclick="togGroup('${esc(g.gkey)}',${g.open ? 0 : 1})">${g.open ? "ปิดรอบนี้" : "เปิดรอบนี้"}</button></td>
     <td><button class="sm sec" onclick="editGroup('${esc(g.gkey)}')">แก้ไข</button></td></tr>`).join("") + `</table>`;
 }
 window.saveGrades = async k => { const v = [...document.querySelectorAll(`.gg[data-g="${k}"]:checked`)].map(x => x.value).join(","); try { await post({action: "setting_save", key: "grades_" + k, value: v}); } catch (e) { alert(e.message); } };
 window.togGroup = async (gkey, open) => { await post({action: "round_group_set", round_id: $("#rid").value, gkey, open}); loadGroups(); };
-window.editGroup = k => { const g = GROUPS.find(x => x.gkey === k); $("#gkey").value = g.gkey; $("#gkey").readOnly = true; $("#gname").value = g.name; $("#gicon").value = g.icon || ""; $("#gkind").value = g.kind; $("#gkind").disabled = g.kind === "roster"; $("#gact").checked = !!g.active; scrollTo(0, 0); };
+window.editGroup = k => { const g = GROUPS.find(x => x.gkey === k); $("#gkey").value = g.gkey; $("#gkey").readOnly = true; $("#gname").value = g.name; $("#gicon").value = ""; $("#gkind").value = g.kind; $("#gkind").disabled = g.kind === "roster"; $("#gact").checked = !!g.active; scrollTo(0, 0); };
 $("#gclr").onclick = () => { $("#gkey").value = ""; $("#gkey").readOnly = false; $("#gname").value = ""; $("#gicon").value = ""; $("#gkind").value = "code"; $("#gkind").disabled = false; $("#gact").checked = true; };
 $("#gsave").onclick = async () => {
   try { await post({action: "group_save", gkey: $("#gkey").value, name: $("#gname").value, icon: $("#gicon").value, kind: $("#gkind").value, active: $("#gact").checked});
@@ -306,8 +306,8 @@ async function loadCodes() {
     (L.length ? `<table><tr><th>กลุ่มย่อย</th><th>กลุ่ม</th><th>รหัส</th><th>ความคืบหน้า</th><th>สถานะ</th><th></th></tr>` + L.map(c => {
       const pc = c.target ? Math.min(100, c.used / c.target * 100) : 0, done = c.target && c.used >= c.target;
       return `<tr><td>${esc(c.label)}</td><td>${esc(gname(c.gkey))}</td><td><b style="font-size:1.1rem;letter-spacing:2px">${esc(c.code)}</b></td>
-      <td>${c.used}${c.target ? " / " + c.target : ""} ${done ? "✅" : ""}${c.target ? `<div style="background:var(--bd);border-radius:6px;height:8px;min-width:100px"><div style="width:${pc}%;background:${done ? "var(--ok)" : "var(--pr)"};height:100%;border-radius:6px"></div></div>` : ""}</td>
-      <td>${c.active ? "✅ ใช้งาน" : "⛔ ปิด"}</td>
+      <td>${c.used}${c.target ? " / " + c.target : ""} ${done ? "(ครบ)" : ""}${c.target ? `<div style="background:var(--bd);border-radius:6px;height:8px;min-width:100px"><div style="width:${pc}%;background:${done ? "var(--ok)" : "var(--pr)"};height:100%;border-radius:6px"></div></div>` : ""}</td>
+      <td>${c.active ? "ใช้งาน" : "ปิด"}</td>
       <td><button class="sm" onclick="cpCode(${c.id})">คัดลอกลิงก์</button> <button class="sm sec" onclick="editCode(${c.id})">แก้ไข</button>
       <button class="sm sec" onclick="togCode(${c.id})">${c.active ? "ปิด" : "เปิด"}</button> <button class="sm sec" onclick="regenCode(${c.id})">รหัสใหม่</button>
       <button class="sm del" onclick="delCode(${c.id})">ลบ</button></td></tr>`; }).join("") + `</table>` : `<p class="mu">ยังไม่มีรหัสเข้าร่วม — สร้างด้านบน</p>`);
@@ -382,7 +382,7 @@ $("#seedgo").onclick = async () => {
       await post({action: "seed_import", categories: i === 0 ? d.categories : [], questions: d.questions.slice(i, i + 30), deactivate_old: i === 0 && $("#seeddeact").checked});
       done = Math.min(i + 30, d.questions.length); m.textContent = `นำเข้าแล้ว ${done}/${d.questions.length} ข้อ`;
     }
-    m.innerHTML = `<span style="color:var(--ok)">✅ นำเข้าสำเร็จ ${d.questions.length} ข้อ ${d.categories.length} ด้าน</span> — ตรวจรายการด้านล่าง`;
+    m.innerHTML = `<span style="color:var(--ok)"> นำเข้าสำเร็จ ${d.questions.length} ข้อ ${d.categories.length} ด้าน</span> — ตรวจรายการด้านล่าง`;
     await loadCats(); loadQ();
   } catch (e) { m.innerHTML = `<span class="err">นำเข้าไม่สำเร็จ: ${esc(e.message)}</span>`; }
   $("#seedgo").disabled = false;
@@ -396,7 +396,7 @@ async function loadSum() {
   const ck = $("#fk").value;
   const cd = (await api("codes", {round: $("#rid").value})).codes;
   $("#fk").innerHTML = `<option value="">ทุกรหัสกลุ่มย่อย</option>` + cd.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join(""); $("#fk").value = ck;
-  const d = await api("summary", {round: $("#rid").value, plan: $("#fp").value, group: $("#fr").value, grade: $("#fg").value, code: $("#fk").value, class: $("#fc").value});
+  const d = await api("summary", {round: $("#rid").value, plan: $("#fp").value, group: $("#fr").value, grade: $("#fg").value, code: $("#fk").value, status: $("#fst").value, class: $("#fc").value});
   $("#cards").innerHTML = [["ผู้ตอบทั้งหมด", d.total],
     ...GROUPS.filter(g => d.byGroup[g.gkey]).map(g => [g.name, d.byGroup[g.gkey]]),
     ["คะแนนเฉลี่ยรวม (ข้อระดับ)", f2(d.overall)], ["ระดับความพึงพอใจ", lvl(d.overall)]].map(([k, v]) => `<div class="stat"><span class="mu">${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
@@ -411,11 +411,12 @@ async function loadSum() {
   const bcm = Object.fromEntries(d.byCode.map(c => [c.label, c]));
   const cds = cd.filter(c => c.used || c.target);
   $("#bcode").innerHTML = tbl(["กลุ่มย่อย", "กลุ่ม", "ตอบแล้ว / เป้าหมาย", "%", "เฉลี่ย", "ระดับ"], cds.map(c => { const b = bcm[c.label];
-    return `<tr><td>${esc(c.label)}</td><td>${esc(gname(c.gkey))}</td><td>${c.used}${c.target ? " / " + c.target : ""} ${c.target && c.used >= c.target ? "✅" : ""}</td><td>${c.target ? pct(c.used, c.target) : "-"}</td><td>${b ? f2(b.avg) : "-"}</td><td>${b ? lvl(b.avg) : "-"}</td></tr>`; }));
+    return `<tr><td>${esc(c.label)}</td><td>${esc(gname(c.gkey))}</td><td>${c.used}${c.target ? " / " + c.target : ""} ${c.target && c.used >= c.target ? "(ครบ)" : ""}</td><td>${c.target ? pct(c.used, c.target) : "-"}</td><td>${b ? f2(b.avg) : "-"}</td><td>${b ? lvl(b.avg) : "-"}</td></tr>`; }));
   $("#bk").innerHTML = tbl(["ห้อง", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], avgRows(d.byClass));
   $("#tr").innerHTML = tbl(["รอบ", "จำนวนผู้ตอบ", "เฉลี่ย", "ระดับ", ""], d.trend.map(x => `<tr><td>${esc(x.round)}</td><td>${x.count}</td><td><b>${f2(x.avg)}</b></td><td>${lvl(x.avg)}</td><td>${meter(x.avg)}</td></tr>`));
+  const fsv = $("#fst").value; $("#fst").innerHTML = '<option value="">ทุกสถานะ (ครู/ผู้บริหาร/กรรมการ)</option>' + (d.statuses || []).map(c => `<option>${esc(c)}</option>`).join(""); $("#fst").value = fsv;
   const fcv = $("#fc").value; $("#fc").innerHTML = '<option value="">ทุกห้อง</option>' + d.classes.map(c => `<option>${esc(c)}</option>`).join(""); $("#fc").value = fcv;
-  $("#phead").innerHTML = `<h1>รายงานผลการประเมิน</h1><p><b>${esc(d.round)}</b> · ${esc($("#fp").selectedOptions[0].text)} · ${esc($("#fr").selectedOptions[0].text)} · ${esc($("#fg").selectedOptions[0].text)} · ${esc($("#fc").selectedOptions[0].text)}</p>
+  $("#phead").innerHTML = `<h1>รายงานผลการประเมิน</h1><p><b>${esc(d.round)}</b> · ${esc($("#fp").selectedOptions[0].text)} · ${esc($("#fr").selectedOptions[0].text)} · ${esc($("#fg").selectedOptions[0].text)} · ${esc($("#fc").selectedOptions[0].text)}${$("#fst").value ? " · " + esc($("#fst").value) : ""}</p>
     <p class="mu">พิมพ์เมื่อ ${new Date().toLocaleDateString("th-TH", {dateStyle: "long"})} · เกณฑ์แปลผล: 4.51–5.00 มากที่สุด · 3.51–4.50 มาก · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 น้อยที่สุด</p>`;
   $("#rt").innerHTML = d.rate && d.rate.length ? `<table><tr><th>แผนการเรียน</th><th>นักเรียนในรายชื่อ</th><th>นักเรียนตอบ</th><th>%</th><th>ผู้ปกครองตอบ</th><th>%</th></tr>` +
     d.rate.map(x => `<tr><td>${esc(x.name)}</td><td>${x.roster}</td><td>${x.student}</td><td>${pct(x.student, x.roster)}</td><td>${x.parent}</td><td>${pct(x.parent, x.roster)}</td></tr>`).join("") + `</table>` :
@@ -467,7 +468,7 @@ async function expData() {
   const [q, r] = await Promise.all([api("questions"), api("responses", {round: $("#rid").value})]);
   const rows = r.rows.map(x => { let a = {}; try { a = JSON.parse(x.answers); } catch {} return {...x, a}; });
   const used = new Set(); rows.forEach(x => Object.keys(x.a).forEach(k => used.add(Number(k))));
-  return {qs: q.questions.filter(x => used.has(x.id)), rows, RN: $("#rid").selectedOptions[0].text.replace(" (ปัจจุบัน)", "").replace(" 🔒", "")};
+  return {qs: q.questions.filter(x => used.has(x.id)), rows, RN: $("#rid").selectedOptions[0].text.replace(" (ปัจจุบัน)", "").replace(" (ปิด)", "")};
 }
 const sdv = a => { if (a.length < 2) return ""; const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
 const cell = (q, v) => v == null ? "" : q.qtype === "scale" ? (v === 0 ? "" : v) : q.qtype === "plan" ? ((PLANS.find(p => p.id === Number(v)) || {}).name || v) : Array.isArray(v) ? v.join(" | ") : v;
@@ -598,7 +599,7 @@ async function doImport() {
     catch (e) { errs.push("ผิดพลาด: " + e.message); break; }
   }
   $("#sgo").textContent = "เสร็จสิ้น";
-  $("#sres").innerHTML = `<p style="color:var(--ok)">✅ บันทึกสำเร็จ ${saved} รายการ</p>` +
+  $("#sres").innerHTML = `<p style="color:var(--ok)"> บันทึกสำเร็จ ${saved} รายการ</p>` +
     (errs.length ? `<p class="err">ข้ามรายการที่มีปัญหา ${errs.length} รายการ:</p><ul>${errs.slice(0, 60).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
   loadPlans(); loadStu();
 }
@@ -617,7 +618,7 @@ function stuFiltered() {
     && (f !== "ns" || !s.sd) && (f !== "np" || !s.pd));
 }
 function renderStu() {
-  const L = stuFiltered(), ok = v => v ? "✅" : "—";
+  const L = stuFiltered(), ok = v => v ? "ตอบแล้ว" : "—";
   $("#sl").innerHTML = `<p class="mu">ทั้งหมด ${STU.length} คน · ตรงเงื่อนไข ${L.length} คน (แสดงสูงสุด 300)</p>` + (L.length ?
     `<table><tr><th>รหัส</th><th>ชื่อ-สกุล</th><th>ชั้น/ห้อง</th><th>เลขที่</th><th>สาย</th><th>นักเรียนตอบ</th><th>ผู้ปกครองตอบ</th><th></th></tr>` +
     L.slice(0, 300).map(s => `<tr><td>${esc(s.student_id)}</td><td>${esc(s.name)}</td><td>${esc(s.class)}</td><td>${esc(s.seq)}</td><td>${esc(s.plan_name || "—")}</td><td>${ok(s.sd)}</td><td>${ok(s.pd)}</td>
@@ -652,10 +653,10 @@ $("#fprint").onclick = () => print();
 async function loadRounds() {
   const d = await api("rounds"); ROUNDS = d.rounds; CUR = d.current;
   const keep = $("#rid").value;
-  $("#rid").innerHTML = ROUNDS.map(r => `<option value="${r.id}">${esc(r.name)}${r.id === CUR ? " (ปัจจุบัน)" : ""}${r.status === "open" ? "" : " 🔒"}</option>`).join("");
+  $("#rid").innerHTML = ROUNDS.map(r => `<option value="${r.id}">${esc(r.name)}${r.id === CUR ? " (ปัจจุบัน)" : ""}${r.status === "open" ? "" : " (ปิด)"}</option>`).join("");
   $("#rid").value = ROUNDS.some(r => String(r.id) === keep) ? keep : CUR;
   $("#rl").innerHTML = `<table><tr><th>รอบ</th><th>สถานะ</th><th>ผู้ตอบ</th><th></th></tr>` + ROUNDS.map(r =>
-    `<tr><td>${esc(r.name)} ${r.id === CUR ? '<span class="tag">รอบปัจจุบัน</span>' : ""}</td><td>${r.status === "open" ? "🟢 เปิดรับ" : "🔒 ปิดรับ"}</td><td>${r.n}</td><td>
+    `<tr><td>${esc(r.name)} ${r.id === CUR ? '<span class="tag">รอบปัจจุบัน</span>' : ""}</td><td>${r.status === "open" ? "เปิดรับ" : "ปิดรับ"}</td><td>${r.n}</td><td>
     ${r.id === CUR ? "" : `<button class="sm" onclick="setCur(${r.id})">ตั้งเป็นรอบปัจจุบัน</button> `}
     <button class="sm sec" onclick="togRound(${r.id})">${r.status === "open" ? "ปิดรับ" : "เปิดรับ"}</button>
     <button class="sm sec" onclick="renRound(${r.id})">เปลี่ยนชื่อ</button>

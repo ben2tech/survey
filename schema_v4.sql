@@ -10,7 +10,7 @@ ALTER TABLE questions ADD COLUMN required INTEGER DEFAULT 1;
 ALTER TABLE questions ADD COLUMN field TEXT DEFAULT '';
 UPDATE questions SET for_groups = CASE role WHEN 'student' THEN 'student' WHEN 'parent' THEN 'parent' ELSE 'student,parent' END;
 CREATE TABLE rgroups (gkey TEXT PRIMARY KEY, name TEXT NOT NULL, icon TEXT, kind TEXT NOT NULL DEFAULT 'roster', active INTEGER DEFAULT 1, sort INTEGER DEFAULT 0);
-INSERT INTO rgroups (gkey,name,icon,kind,active,sort) VALUES ('student','นักเรียน','🎒','roster',1,1),('parent','ผู้ปกครอง','👨‍👩‍👧','roster',1,2),('staff','ครู ผู้บริหาร และกรรมการสถานศึกษา','🧑‍🏫','code',1,3),('other','บุคคลอื่น ๆ','🌐','open',0,4);
+INSERT INTO rgroups (gkey,name,icon,kind,active,sort) VALUES ('student','นักเรียน','','roster',1,1),('parent','ผู้ปกครอง','','roster',1,2),('staff','ครู ผู้บริหาร และกรรมการสถานศึกษา','','code',1,3),('other','บุคคลอื่น ๆ','','open',0,4);
 CREATE TABLE round_groups (round_id INTEGER NOT NULL, gkey TEXT NOT NULL, open INTEGER DEFAULT 1, PRIMARY KEY (round_id, gkey));
 CREATE TABLE codes (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, gkey TEXT NOT NULL, label TEXT NOT NULL, target INTEGER DEFAULT 0, max_uses INTEGER DEFAULT 0, active INTEGER DEFAULT 1, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE responses_new (id INTEGER PRIMARY KEY AUTOINCREMENT, round_id INTEGER NOT NULL, student_id TEXT, plan_id INTEGER, role TEXT NOT NULL, class TEXT, grade TEXT, gender TEXT, code_id INTEGER, answers TEXT NOT NULL, comment TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(round_id, student_id, role));
