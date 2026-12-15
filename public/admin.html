@@ -181,7 +181,7 @@ body{padding:0}
   </section>
 
   <section id="t-data" class="hide">
-    <div class="card"><div class="bar"><button id="csv">ส่งออก CSV</button><button class="del" id="rst">ล้างข้อมูลรอบนี้</button></div>
+    <div class="card"><div class="bar"><select id="d-fc"><option value="">ทุกห้อง</option></select><button id="csv">ส่งออก CSV</button><button class="del" id="rst">ล้างข้อมูลรอบนี้</button></div>
       <div class="wide" id="dt"></div></div>
   </section>
 
@@ -209,6 +209,7 @@ const QT = {scale:"ระดับ 1–5", single:"เลือก 1", multi:"�
 const COL = ["#dc2626","#f97316","#eab308","#84cc16","#16a34a"];
 const lvl = a => a == null ? "-" : a >= 4.5 ? "มากที่สุด" : a >= 3.5 ? "มาก" : a >= 2.5 ? "ปานกลาง" : a >= 1.5 ? "น้อย" : "น้อยที่สุด";
 const f2 = a => a == null ? "-" : a.toFixed(2);
+const cmpTh = (a, b) => String(a).localeCompare(String(b), "th", {numeric: true});
 let KEY = sessionStorage.getItem("ak") || "", PLANS = [], QS = [];
 
 async function api(action, params = {}) {
@@ -442,22 +443,44 @@ async function loadSum() {
 /* ---------- ข้อมูลผู้ตอบ ---------- */
 let ROWS = [];
 const ansText = v => Array.isArray(v) ? v.join(" | ") : (v === 0 ? "ไม่ทราบ" : v);
+const rowCls = r => r.class || (r.grade ? "ม." + r.grade : "");
+function dataFiltered() {
+  const fc = $("#d-fc").value;
+  return !fc ? ROWS : ROWS.filter(r => fc === "__none__" ? !rowCls(r) : rowCls(r) === fc);
+}
+function renderData() {
+  const fc = $("#d-fc").value, L = dataFiltered();
+  const info = fc
+    ? `ทั้งหมด ${ROWS.length} รายการ · ตรงเงื่อนไข ${L.length} รายการ${L.length > 200 ? " (แสดง 200 ล่าสุด)" : ""}`
+    : `ทั้งหมด ${ROWS.length} รายการ${L.length > 200 ? " (แสดง 200 ล่าสุด)" : ""}`;
+  $("#dt").innerHTML = `<p class="mu">${info}</p>` + (L.length ?
+    `<table><tr><th>วันที่</th><th>กลุ่ม</th><th>รหัส / กลุ่มย่อย</th><th>ชั้น/ห้อง</th><th>แผน</th><th>จำนวนข้อที่ตอบ</th><th></th></tr>` +
+    L.slice(0, 200).map(r => { let n = 0; try { n = Object.keys(JSON.parse(r.answers)).length; } catch {}
+      return `<tr><td>${esc(r.created_at)}</td><td>${esc(gname(r.role))}</td><td>${esc(r.student_id || r.code_label || "—")}</td><td>${esc(rowCls(r))}</td><td>${esc(r.plan_name || "")}</td><td>${n}</td>
+      <td><button class="sm del" onclick="delRow(${r.id})">ลบ</button></td></tr>`; }).join("") + `</table>` : `<p class="mu">ไม่พบข้อมูล</p>`);
+}
 async function loadData() {
   if (!GROUPS.length) await loadGroups();
   ROWS = (await api("responses", {round: $("#rid").value})).rows;
-  $("#dt").innerHTML = `<p class="mu">ทั้งหมด ${ROWS.length} รายการ (แสดง 200 ล่าสุด)</p><table><tr><th>วันที่</th><th>กลุ่ม</th><th>รหัส / กลุ่มย่อย</th><th>ชั้น/ห้อง</th><th>แผน</th><th>จำนวนข้อที่ตอบ</th><th></th></tr>` +
-    ROWS.slice(0, 200).map(r => { let n = 0; try { n = Object.keys(JSON.parse(r.answers)).length; } catch {}
-      return `<tr><td>${esc(r.created_at)}</td><td>${esc(gname(r.role))}</td><td>${esc(r.student_id || r.code_label || "—")}</td><td>${esc(r.class || (r.grade ? "ม." + r.grade : ""))}</td><td>${esc(r.plan_name || "")}</td><td>${n}</td>
-      <td><button class="sm del" onclick="delRow(${r.id})">ลบ</button></td></tr>`; }).join("") + `</table>`;
+  const keep = $("#d-fc").value;
+  const cls = [...new Set(ROWS.map(rowCls).filter(Boolean))].sort(cmpTh);
+  const hasNone = ROWS.some(r => !rowCls(r));
+  $("#d-fc").innerHTML = '<option value="">ทุกห้อง</option>' + cls.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("") + (hasNone ? '<option value="__none__">ไม่ระบุห้อง</option>' : "");
+  if ([...$("#d-fc").options].some(o => o.value === keep)) $("#d-fc").value = keep;
+  renderData();
 }
+$("#d-fc").onchange = renderData;
 window.delRow = async id => { if (confirm("ลบรายการนี้? (ผู้ตอบจะตอบใหม่ได้)")) { await post({action: "response_delete", id}); loadData(); } };
 $("#rst").onclick = async () => { if (confirm("ลบข้อมูลผู้ตอบของรอบ \"" + $("#rid").selectedOptions[0].text + "\" ทั้งหมด? ย้อนกลับไม่ได้") && confirm("ยืนยันอีกครั้ง")) { await post({action: "reset_responses", round_id: $("#rid").value}); loadData(); } };
 $("#csv").onclick = async () => {   // 1 แถว = 1 ผู้ตอบ หัวคอลัมน์ = ข้อความคำถาม
   const {qs, rows, RN} = await expData();
+  const fc = $("#d-fc").value;
+  const list = fc ? rows.filter(r => fc === "__none__" ? !rowCls(r) : rowCls(r) === fc) : rows;
   const cat = q => catName(q.category_id).replace(/ \(.*?\)/g, "");
   const val = (q, v) => v == null ? "" : q.qtype === "scale" ? (v === 0 ? "ไม่ทราบ" : v) : cell(q, v);
-  dlRows("survey-results.csv", [["รอบ", "วันที่", "กลุ่มผู้ตอบ", "รหัสนักเรียน", "กลุ่มย่อย (รหัสเข้าร่วม)", "ชั้น", "ห้อง", "เพศ", "สาย/แผนการเรียน", ...qs.map(q => "Q" + q.id + " " + q.text), "ข้อเสนอแนะ"],
-    ...rows.map(r => [RN, r.created_at, gname(r.role), r.student_id || "", r.code_label || "", r.grade ? "ม." + r.grade : "", r.class || "", r.gender || "", r.plan_name || "", ...qs.map(q => val(q, r.a[q.id])), r.comment || ""])]);
+  const fname = fc ? `survey-results-${fc === "__none__" ? "ไม่ระบุห้อง" : fc.replace(/[\\/]/g, "-")}.csv` : "survey-results.csv";
+  dlRows(fname, [["รอบ", "วันที่", "กลุ่มผู้ตอบ", "รหัสนักเรียน", "กลุ่มย่อย (รหัสเข้าร่วม)", "ชั้น", "ห้อง", "เพศ", "สาย/แผนการเรียน", ...qs.map(q => "Q" + q.id + " " + q.text), "ข้อเสนอแนะ"],
+    ...list.map(r => [RN, r.created_at, gname(r.role), r.student_id || "", r.code_label || "", r.grade ? "ม." + r.grade : "", r.class || "", r.gender || "", r.plan_name || "", ...qs.map(q => val(q, r.a[q.id])), r.comment || ""])]);
 };
 
 
@@ -603,7 +626,6 @@ async function doImport() {
     (errs.length ? `<p class="err">ข้ามรายการที่มีปัญหา ${errs.length} รายการ:</p><ul>${errs.slice(0, 60).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
   loadPlans(); loadStu();
 }
-const cmpTh = (a, b) => String(a).localeCompare(String(b), "th", {numeric: true});
 async function loadStu() {
   STU = (await api("students", {round: $("#rid").value})).students;
   const keep = [$("#s-fp").value, $("#s-fc").value];
